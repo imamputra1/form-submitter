@@ -1,6 +1,7 @@
 # core/models.py
 from __future__ import annotations
 
+from datetime import datetime
 from enum import Enum
 
 from pydantic import BaseModel, Field, field_validator
@@ -11,18 +12,46 @@ class Mode(str, Enum):
     CLASSIC = "classic"
 
 
-class AppConfig(BaseModel):
+class AppSettings(BaseModel):
     mode: Mode = Field(default=Mode.CLASSIC)
-    target_url: str = Field(...)
+    target_url: str | None = Field(default=None)
     timeout: int = Field(default=30, ge=1, le=300)
     max_retries: int = Field(default=3, ge=0, le=10)
+    delay_min: float = Field(default=0.5, ge=0.0)
+    delay_max: float = Field(default=2.0, ge=0.0)
+    start_time: datetime | None = Field(default=None)
+    count: int = Field(default=1, ge=1, le=10000)
 
     @field_validator("target_url")
     @classmethod
-    def _validate_url(cls, v: str) -> str:
+    def _validate_url(cls, v: str | None) -> str | None:
+        if v is None:
+            return v
         if not v.startswith(("http://", "https://")):
             raise ValueError("URL must start with http:// or https://")
         return v
+
+    @field_validator("delay_max")
+    @classmethod
+    def _validate_delay_max(cls, v: float, info: Any) -> float:
+        min_val = info.data.get("delay_min", 0.0)
+        if v < min_val:
+            raise ValueError("delay_max must be >= delay_min")
+        return v
+
+
+class SubmitterConfig(BaseModel):
+    faker_locale: str = Field(default="id_ID")
+    keyword_map: dict[str, str] = Field(default_factory=dict)
+    fallback_values: dict[str, str] = Field(default_factory=dict)
+    user_agent: str = Field(
+        default=(
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/120.0.0.0 Safari/537.36"
+        )
+    )
+    referer: str = Field(default="")
 
 
 class OptionWeight(BaseModel):

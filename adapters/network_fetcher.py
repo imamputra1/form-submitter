@@ -5,10 +5,13 @@ import time
 
 import requests
 
+from adapters.fingerprint import FingerprintRotator
 from core.models import GFormFetchError
 
 
 class GFormNetworkFetcher:
+    """HTTP client for fetching Google Form public HTML."""
+
     _DEFAULT_HEADERS: dict[str, str] = {
         "User-Agent": (
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -29,6 +32,19 @@ class GFormNetworkFetcher:
         self._session.headers.update(self._DEFAULT_HEADERS)
 
     def fetch(self, url: str, timeout: int = 30, max_retries: int = 3) -> str:
+        """Perform HTTP GET with retries.
+
+        Args:
+            url: Public Google Form URL.
+            timeout: Request timeout in seconds.
+            max_retries: Number of retry attempts on failure.
+
+        Returns:
+            Raw HTML response body.
+
+        Raises:
+            GFormFetchError: On persistent network failure or non-200 status.
+        """
         last_exception: Exception | None = None
 
         for attempt in range(max_retries + 1):

@@ -1,0 +1,28 @@
+# config/submitter_config.yaml
+faker_locale: "id_ID"
+keyword_map:
+  nama: name
+  email: email
+  telepon: phone_number
+  alamat: address
+  tanggal: date
+  waktu: time
+  perusahaan: company
+  jabatan: job
+  cerita: paragraph
+  pengalaman: paragraph
+  ulasan: paragraph
+  feedback: paragraph
+  komentar: paragraph
+  esai: paragraph
+  essay: paragraph
+  paragraf: paragraph
+  textarea: paragraph
+fallback_values:
+  text: "Sample text"
+  email: "test@example.com"
+  phone: "081234567890"
+  date: "2025-05-25"
+  time: "10:00"
+user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+referer: ""

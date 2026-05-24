@@ -3,3 +3,7 @@ mode: classic
 target_url: "https://docs.google.com/forms/d/e/1FAIpQLSe-W5sutGmBDVIkYR8a0WkBk8whZSGcOhNAqatjrL0lRCi6tg/viewform"
 timeout: 30
 max_retries: 3
+delay_min: 0.5
+delay_max: 2.0
+start_time: null
+count: 1

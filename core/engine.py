@@ -5,7 +5,7 @@ import logging
 from pathlib import Path
 from typing import Any
 
-from adapters.config_loader import load_app_config, load_form_rules
+from adapters.config_loader import load_app_settings, load_form_rules
 from adapters.form_submitter import FormSubmitter
 from adapters.gform_parser import (
     extract_fb_public_load_data,
@@ -13,7 +13,7 @@ from adapters.gform_parser import (
     sanitize_fb_data,
 )
 from adapters.network_fetcher import GFormNetworkFetcher
-from core.models import AppConfig, GFormFetchError, GFormMappingError, GFormParseError, GFormSubmitError, ParsedForm, RuleDistribution
+from core.models import AppSettings, GFormFetchError, GFormMappingError, GFormParseError, GFormSubmitError, ParsedForm, RuleDistribution
 from strategies.base_strategy import BaseStrategy
 from strategies.classic_strategy import ClassicStrategy
 
@@ -34,7 +34,7 @@ class Engine:
         self._config_path = Path(config_path)
         self._rules_path = Path(rules_path)
         self._strategy = strategy or ClassicStrategy()
-        self._config: AppConfig | None = None
+        self._config: AppSettings | None = None
         self._rules: RuleDistribution | None = None
         self._parsed_form: ParsedForm | None = None
         self._payload: dict[str, Any] | None = None
@@ -42,7 +42,7 @@ class Engine:
     def load_configs(self) -> None:
         """Load YAML configs into Pydantic models."""
         logger.info("Loading configurations...")
-        self._config = load_app_config(self._config_path)
+        self._config = load_app_settings(self._config_path)
         self._rules = load_form_rules(self._rules_path)
         logger.info("Configurations loaded successfully.")
 
