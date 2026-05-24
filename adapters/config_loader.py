@@ -5,8 +5,7 @@ from typing import Any
 import yaml
 from pydantic import ValidationError
 
-from core.models import AppSettings, FormRules, RuleDistribution, SubmitterConfig
-
+from core.models import AppSettings, RuleDistribution, SubmitterConfig
 
 class ConfigLoaderError(Exception):
     """Raised when YAML parsing or Pydantic schema validation fails."""

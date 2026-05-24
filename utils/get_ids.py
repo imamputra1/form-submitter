@@ -1,16 +1,40 @@
-import asyncio
-from core.engine import Engine
+import argparse
+import sys
+from adapters.network_fetcher import GFormNetworkFetcher
+from adapters.gform_parser import (
+    extract_fb_public_load_data,
+    map_raw_to_parsed_form,
+    sanitize_fb_data,
+)
 
-urls = [
-#    "https://docs.google.com/forms/d/e/1FAIpQLScTnvT4kOt-rEq6ufMXxPVVPCjchiVUw2AcQD9efr9yJe8pUA/viewform", # L1 URL
-#    "https://docs.google.com/forms/d/e/1FAIpQLSeekmvzzYLJdUoj1gBN24BUyoZ9wsOO5FAlO0F-4B2a887L2A/viewform", # L2 URL
-#    "https://docs.google.com/forms/d/e/1FAIpQLScrCB40_tIGXUsRQYPfu82tgQSv8-tCUiRwJqK5gacSsxmVNQ/viewform",  # L3 URL
-    "https://docs.google.com/forms/d/e/1FAIpQLScBy5_B9eQXE_iB-1lyL7VTWx9vBHUSaQPaCMFa4lm-CoH22g/viewform"
-]
+# uv run python utils/get_ids.py "LINK_GFORM_ANDA" > ~/Documents/Library/Mind/Warung/testing_ids.md
+def extract_ids(url: str) -> None:
+    fetcher = GFormNetworkFetcher()
+    try:
+        html = fetcher.fetch(url)
+        raw_js = extract_fb_public_load_data(html)
+        raw_data = sanitize_fb_data(raw_js)
+        form = map_raw_to_parsed_form(raw_data)
 
-for url in urls:
-    engine = Engine(url)
-    form = engine.parse_form()
-    print(f"\n=== FORM: {form.title} ===")
-    for field in form.fields:
-        print(f'"{field.entry_id}": "JAWABAN",  # {field.title} ({field.field_type})')
+        print(f"\n=== FORM: {form.title} ===")
+        for field in form.fields:
+            print(f'"{field.entry_id}": "JAWABAN",  # {field.title} ({field.field_type})')
+            
+    except Exception as exc:
+        print(f"\n[ERROR] Gagal memparsing form di URL: {url}")
+        print(f"Detail: {exc}")
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Google Form Entry ID Extractor")
+    parser.add_argument("urls", nargs="*", help="URL Google Form target")
+    parser.add_argument("-v", "--verbose", action="store_true", help="Verbose output")
+    
+    args = parser.parse_args()
+    
+    if not args.urls:
+        print("Silakan masukkan URL. Contoh:")
+        print("uv run python utils/get_ids.py https://docs.google.com/forms/...")
+        sys.exit(1)
+        
+    for target_url in args.urls:
+        extract_ids(target_url)
