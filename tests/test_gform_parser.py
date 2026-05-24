@@ -47,26 +47,33 @@ class TestSanitizeFbData:
 
 class TestMapRawToParsedForm:
     def test_map_minimal_valid(self) -> None:
+        # Menggunakan struktur pembungkus baru yang sesuai dengan form nyata
         raw = [
-            None,
+            None,  # Index 0
             [
-                "Test Form",
+                "Test Form",  # Index 1[0]: Judul Form
                 [
+                    # Index 1[1]: Array pertanyaan dimasukkan di sini
                     [
-                        None,
+                        1000001,       # item[0]: ID Pertanyaan
+                        "Question 1",  # item[1]: Teks Pertanyaan
+                        None,          # item[2]: Deskripsi
+                        3,             # item[3]: Tipe 3 (RADIO)
                         [
                             [
-                                1000001,
-                                "Question 1",
-                                None,
-                                3,
-                                [["Option A"], ["Option B"]],
+                                1000001,  # entry_id
+                                [
+                                    ["Option A"], 
+                                    ["Option B"]
+                                ],        # Pilihan opsi jawaban
+                                1         # Status wajib (1 = Wajib)
                             ]
                         ],
                     ]
                 ],
             ],
         ]
+        
         parsed = map_raw_to_parsed_form(raw)
         assert isinstance(parsed, ParsedForm)
         assert parsed.title == "Test Form"

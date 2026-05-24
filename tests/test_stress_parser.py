@@ -1,20 +1,21 @@
 # tests/test_stress_parser.py
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from adapters.gform_parser import (
+    dump_raw_structure,
     extract_fb_public_load_data,
     map_raw_to_parsed_form,
     sanitize_fb_data,
 )
 from adapters.network_fetcher import GFormNetworkFetcher
-from core.models import FormField, GFormFetchError, GFormMappingError, GFormParseError
+from core.models import FormField, GFormFetchError, GFormMappingError, GFormParseError, GridField
 
 
 class TestStressParserRealWorld:
-    """Stress test against live Google Form URL."""
-
     _EXTREME_URL: str = (
         "https://docs.google.com/forms/d/e/"
         "1FAIpQLSe-W5sutGmBDVIkYR8a0WkBk8whZSGcOhNAqatjrL0lRCi6tg/viewform"
@@ -36,6 +37,10 @@ class TestStressParserRealWorld:
     @pytest.fixture(scope="class")
     def parsed_form(self, raw_data: dict) -> dict:
         return map_raw_to_parsed_form(raw_data)
+
+    def test_debug_dump_structure(self, raw_data: dict) -> None:
+        dump_raw_structure(raw_data, Path("debug_mutant.json"))
+        assert Path("debug_mutant.json").exists()
 
     def test_fetch_success(self, raw_html: str) -> None:
         assert len(raw_html) > 1000
@@ -71,9 +76,11 @@ class TestStressParserRealWorld:
             assert len(field.options) > 0, f"{field.title} has no options"
 
     def test_grid_fields_have_rows_and_columns(self, parsed_form: dict) -> None:
-        grid_fields = [f for f in parsed_form.fields if f.field_type == "GRID"]
+        grid_fields = [f for f in parsed_form.fields if isinstance(f, GridField)]
         for field in grid_fields:
-            assert len(field.options) > 0, f"{field.title} grid has no options"
+            assert len(field.rows) > 0 or len(field.columns) > 0, (
+                f"{field.title} grid lacks rows/columns"
+            )
 
     def test_required_flag_present(self, parsed_form: dict) -> None:
         required_count = sum(1 for f in parsed_form.fields if f.required)
