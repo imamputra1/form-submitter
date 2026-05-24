@@ -49,6 +49,8 @@ class RuleDistribution(BaseModel):
     form_schema: FormSchema
     global_seed: int | None = Field(default=None, ge=0)
     distributions: dict[str, list[float]] = Field(default_factory=dict)
+    section_rules: dict[str, list[float]] = Field(default_factory=dict)
+    global_default_weights: list[float] = Field(default_factory=list)
 
 
 class FormField(BaseModel):
@@ -80,3 +82,11 @@ class GFormMappingError(Exception):
 class GridField(FormField):
     rows: list[str] = Field(default_factory=list)
     columns: list[str] = Field(default_factory=list)
+
+
+class GFormSubmitError(Exception):
+    """Raised when form submission fails."""
+
+
+class SubmissionValidationError(Exception):
+    """Raised when submission response cannot be validated."""
