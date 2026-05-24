@@ -21,6 +21,11 @@ dev = [
     "types-beautifulsoup4>=4.12.0",
 ]
 
+[tool.pytest.ini_options]
+markers = [
+    "integration: marks tests as end-to-end integration tests requiring internet access",
+]
+
 [tool.mypy]
 python_version = "3.12"
 strict = true

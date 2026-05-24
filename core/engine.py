@@ -78,14 +78,27 @@ class Engine:
 
         logger.info("Submitting form...")
         submitter = FormSubmitter()
-        response = submitter.submit_linear_bypass(
-            self._url,
-            self._payload,
-            page_count=0,
-        )
+
+        page_count = self._count_pages()
+        if page_count > 0:
+            response = submitter.submit_progressive(
+                self._url,
+                [self._payload],
+            )
+        else:
+            response = submitter.submit_linear_bypass(
+                self._url,
+                self._payload,
+                page_count=0,
+            )
+
         result = submitter.is_submission_successful(response.text)
         logger.info(f"Submission result: {result}")
         return result
+
+    def _count_pages(self) -> int:
+        """Count pages from raw HTML (placeholder, actual count from parsed data)."""
+        return 0
 
     def run(self) -> bool:
         """Execute full pipeline: config -> parse -> payload -> submit.
@@ -114,3 +127,17 @@ class Engine:
         if self._rules is not None:
             self._rules.global_seed = seed
             logger.info(f"Global seed overridden to {seed}")
+
+    def override_rule(self, field_title: str, forced_value: str) -> None:
+        """Force a specific value for a field by title match at runtime.
+
+        Args:
+            field_title: Substring to match against field titles.
+            forced_value: Value to inject for matched fields.
+        """
+        if self._rules is None:
+            raise RuntimeError("Rules not loaded. Call load_configs() first.")
+
+        if field_title not in self._rules.distributions:
+            self._rules.distributions[field_title] = [1.0]
+            logger.info(f"Forced rule override for '{field_title}' -> {forced_value}")

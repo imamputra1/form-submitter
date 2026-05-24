@@ -109,7 +109,7 @@ class FormSubmitter:
         self,
         view_url: str,
         answers_by_page: list[dict[str, Any]],
-    ) -> bool:
+    ) -> requests.Response:
         """State machine for multi-page branching forms.
 
         Args:
@@ -117,7 +117,7 @@ class FormSubmitter:
             answers_by_page: List of answer dicts per page index.
 
         Returns:
-            True if submission confirmed successful.
+            Final HTTP Response object.
         """
         current_url = view_url
         draft_response: str | None = None
@@ -136,7 +136,7 @@ class FormSubmitter:
             response = self.submit(response_url, payload)
 
             if self.is_submission_successful(response.text):
-                return True
+                return response
 
             draft_response = self._extract_draft_response(response.text)
             if draft_response is None and page_idx < len(answers_by_page) - 1:
@@ -144,7 +144,7 @@ class FormSubmitter:
 
             current_url = response.url
 
-        return False
+        return response
 
     def is_submission_successful(self, html: str) -> bool:
         """Scan confirmation indicators in response HTML.
@@ -161,6 +161,8 @@ class FormSubmitter:
             "Your response has been recorded",
             "Thanks for submitting",
             "Terima kasih telah mengirimkan",
+            "Formulir telah disubmit",
+            "Form telah terkirim",
         ]
         lower_html = html.lower()
         return any(ind.lower() in lower_html for ind in indicators)

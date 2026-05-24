@@ -1,7 +1,7 @@
 # config/form_rules.yaml
 form_schema:
   form_id: "demo_form_001"
-  title: "Customer Satisfaction Survey"
+  title: "Stress Test Form"
   questions:
     - question_id: "q1_satisfaction"
       question_type: "radio"
