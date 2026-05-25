@@ -1,6 +1,6 @@
 # core/models.py
 from __future__ import annotations
-
+from typing import Any
 from datetime import datetime
 from enum import Enum
 
@@ -60,7 +60,7 @@ class OptionWeight(BaseModel):
 
 
 class QuestionRule(BaseModel):
-    question_id: str = Field(..., pattern=r"^[a-zA-Z0-9_-]+$")
+    question_id: str = Field(..., pattern=r"^[a-zA-Z0-9_.-]+$")
     question_type: str = Field(..., min_length=1)
     required: bool = Field(default=False)
     options: list[OptionWeight] = Field(default_factory=list)

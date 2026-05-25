@@ -1,0 +1,35 @@
+# config/form_rules.yaml
+form_schema:
+  form_id: "demo_form_001"
+  title: "Stress Test Form"
+  questions:
+    - question_id: "q1_satisfaction"
+      question_type: "radio"
+      required: true
+      options:
+        - option_text: "Very Satisfied"
+          weight: 0.40
+        - option_text: "Satisfied"
+          weight: 0.30
+        - option_text: "Neutral"
+          weight: 0.20
+        - option_text: "Dissatisfied"
+          weight: 0.10
+      fill_strategy: "random_weighted"
+      target_count: 100
+
+    - question_id: "q2_feedback"
+      question_type: "text"
+      required: false
+      options: []
+      fill_strategy: "faker_paragraph"
+      target_count: 100
+
+global_seed: 42
+distributions:
+  q1_satisfaction: [0.40, 0.30, 0.20, 0.10]
+
+section_rules:
+  "Satisfaction.*": [0.50, 0.30, 0.15, 0.05]
+
+global_default_weights: [0.25, 0.25, 0.25, 0.25]

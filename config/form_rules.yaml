@@ -1,35 +1,366 @@
 # config/form_rules.yaml
+
+# ---------------------------------------------------------
+# YAML ANCHORS (Template Jawaban untuk dipakai ulang)
+# ---------------------------------------------------------
+.likert_standard: &likert_standard
+  fill_strategy: "random_weighted"
+  options:
+    - option_text: "1 - Sangat Tidak Setuju"
+      weight: 0.10
+    - option_text: "2 - Tidak Setuju"
+      weight: 0.20
+    - option_text: "3 - Netral"
+      weight: 0.40
+    - option_text: "4 - Setuju"
+      weight: 0.20
+    - option_text: "5 - Sangat Setuju"
+      weight: 0.10
+
+.likert_positif: &likert_positif
+  fill_strategy: "random_weighted"
+  options:
+    - option_text: "1 - Sangat Tidak Setuju"
+      weight: 0.05
+    - option_text: "2 - Tidak Setuju"
+      weight: 0.10
+    - option_text: "3 - Netral"
+      weight: 0.25
+    - option_text: "4 - Setuju"
+      weight: 0.40
+    - option_text: "5 - Sangat Setuju"
+      weight: 0.20
+
+# ---------------------------------------------------------
+# FORM SCHEMA & RULES
+# ---------------------------------------------------------
 form_schema:
-  form_id: "demo_form_001"
-  title: "Stress Test Form"
+  form_id: "kuesioner_skripsi_01"
+  title: "Kuesioner Psikologi UNJ"
   questions:
-    - question_id: "q1_satisfaction"
+    # --- INFORMED CONSENT ---
+    - question_id: "entry.1515363817"
       question_type: "radio"
       required: true
       options:
-        - option_text: "Very Satisfied"
-          weight: 0.40
-        - option_text: "Satisfied"
-          weight: 0.30
-        - option_text: "Neutral"
-          weight: 0.20
-        - option_text: "Dissatisfied"
-          weight: 0.10
-      fill_strategy: "random_weighted"
-      target_count: 100
+        - option_text: "Ya, saya bersedia berpartisipasi"
+          weight: 1.0
 
-    - question_id: "q2_feedback"
+    # --- DATA DEMOGRAFI ---
+    - question_id: "entry.1345047880" # Inisial
       question_type: "text"
-      required: false
-      options: []
-      fill_strategy: "faker_paragraph"
-      target_count: 100
+      fill_strategy: "faker_first_name"
+      
+    - question_id: "entry.764117291" # Usia
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "23"
+          weight: 0.20
+        - option_text: "25"
+          weight: 0.30
+        - option_text: "27"
+          weight: 0.30
+        - option_text: "30"
+          weight: 0.20
 
-global_seed: 42
-distributions:
-  q1_satisfaction: [0.40, 0.30, 0.20, 0.10]
+    - question_id: "entry.1120635283" # Jenis Kelamin
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Laki-laki"
+          weight: 0.45
+        - option_text: "Perempuan"
+          weight: 0.55
 
-section_rules:
-  "Satisfaction.*": [0.50, 0.30, 0.15, 0.05]
+    - question_id: "entry.1019738304" # Mode Bekerja
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Work From Office (WFO)"
+          weight: 0.80
+        - option_text: "Hybrid"
+          weight: 0.20
 
+    - question_id: "entry.520324998" # Bidang Pekerjaan
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Administrasi"
+          weight: 0.25
+        - option_text: "IT / Teknologi"
+          weight: 0.20
+        - option_text: "Keuangan"
+          weight: 0.20
+        - option_text: "Pemasaran / Marketing"
+          weight: 0.20
+        - option_text: "HRD"
+          weight: 0.15
+
+    - question_id: "entry.235167398" # Domisili Tinggal
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Depok"
+          weight: 0.30
+        - option_text: "Bogor"
+          weight: 0.30
+        - option_text: "Bekasi"
+          weight: 0.25
+        - option_text: "Tangerang"
+          weight: 0.15
+
+    - question_id: "entry.228496304" # Domisili Kerja
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Jakarta Selatan"
+          weight: 0.40
+        - option_text: "Jakarta Pusat"
+          weight: 0.40
+        - option_text: "Jakarta Barat"
+          weight: 0.20
+
+    # --- DATA COMMUTING ---
+    - question_id: "entry.1200626521" # Jalur KRL (Checkbox)
+      question_type: "checkbox"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Bogor Line"
+          weight: 0.60
+        - option_text: "Cikarang Line"
+          weight: 0.40
+
+    - question_id: "entry.1650620219" # Stasiun Berangkat
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Depok"
+          weight: 0.30
+        - option_text: "Bogor"
+          weight: 0.30
+        - option_text: "Citayam"
+          weight: 0.20
+        - option_text: "Bekasi"
+          weight: 0.20
+
+    - question_id: "entry.1723345143" # Stasiun Tujuan
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Manggarai"
+          weight: 0.40
+        - option_text: "Sudirman"
+          weight: 0.35
+        - option_text: "Tanah Abang"
+          weight: 0.25
+
+    - question_id: "entry.955752150" # Waktu Berangkat (menit)
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "60"
+          weight: 0.20
+        - option_text: "90"
+          weight: 0.50
+        - option_text: "120"
+          weight: 0.30
+
+    - question_id: "entry.138893157" # Pulang rute sama?
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Ya"
+          weight: 1.0
+
+    - question_id: "entry.689401993" # Stasiun Pulang Dari
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Sudirman"
+          weight: 0.40
+        - option_text: "Manggarai"
+          weight: 0.35
+        - option_text: "Tanah Abang"
+          weight: 0.25
+
+    - question_id: "entry.1407098801" # Stasiun Pulang Ke
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Depok"
+          weight: 0.30
+        - option_text: "Bogor"
+          weight: 0.30
+        - option_text: "Citayam"
+          weight: 0.20
+        - option_text: "Bekasi"
+          weight: 0.20
+
+    - question_id: "entry.994746135" # Waktu Pulang (menit)
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "60"
+          weight: 0.15
+        - option_text: "90"
+          weight: 0.45
+        - option_text: "120"
+          weight: 0.40
+
+    # --- BAGIAN I: COMMUTING STRESS (Standard Likert) ---
+    - question_id: "entry.1975360195"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.766883794"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1640405722"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1087120447"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.625055344"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.480827651"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1496891586"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.118037033"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1979943782"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1620805998"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.554438669"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1156475036"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1620449702"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.282698131"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.134615973"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1805690206"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1360456892"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.756430796"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.760322794"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.143531613"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1081703952"
+      question_type: "radio"
+      <<: *likert_standard
+
+    # --- BAGIAN II: MINDFULNESS ---
+    - question_id: "entry.161291210"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1744615006"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1680283680"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.225496083"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.184592264"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.2048382172"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1881637118"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1556772227"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.52945419"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.123802934"
+      question_type: "radio"
+      <<: *likert_standard
+
+    # --- BAGIAN III: WORK ENGAGEMENT (Positif) ---
+    - question_id: "entry.1905940470"
+      question_type: "radio"
+      <<: *likert_positif
+    - question_id: "entry.157732393"
+      question_type: "radio"
+      <<: *likert_positif
+    - question_id: "entry.1498968025"
+      question_type: "radio"
+      <<: *likert_positif
+    - question_id: "entry.1615644547"
+      question_type: "radio"
+      <<: *likert_positif
+    - question_id: "entry.2132071064"
+      question_type: "radio"
+      <<: *likert_positif
+    - question_id: "entry.1702690717"
+      question_type: "radio"
+      <<: *likert_positif
+    - question_id: "entry.613336625"
+      question_type: "radio"
+      <<: *likert_positif
+    - question_id: "entry.619770802"
+      question_type: "radio"
+      <<: *likert_positif
+    - question_id: "entry.1648794961"
+      question_type: "radio"
+      <<: *likert_positif
+
+    # --- BAGIAN IV: POS ---
+    - question_id: "entry.1562587401"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.791714143"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.577645090"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1304574718"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1934675153"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.163329523"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1523345392"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.350700200"
+      question_type: "radio"
+      <<: *likert_standard
+
+global_seed: null
+distributions: {}
+section_rules: {}
 global_default_weights: [0.25, 0.25, 0.25, 0.25]

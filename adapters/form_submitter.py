@@ -46,6 +46,7 @@ class FormSubmitter:
 
         for attempt in range(max_retries + 1):
             try:
+                # PERBAIKAN UTAMA: Tidak ada lagi tanda titik-titik ( ... )
                 response = session.post(
                     response_url,
                     data=payload,
@@ -62,10 +63,9 @@ class FormSubmitter:
                 raise GFormSubmitError(
                     f"HTTP {exc.response.status_code if exc.response else 'unknown'}"
                 ) from exc
-
-        raise GFormSubmitError(
-            f"Failed after {max_retries} retries: {last_exception}"
-        ) from last_exception
+                
+        # Jaring pengaman mutlak agar linter tidak protes "response is possibly unbound"
+        raise GFormSubmitError(f"Max retries exceeded: {last_exception}") from last_exception
 
     def submit_linear_bypass(
         self,

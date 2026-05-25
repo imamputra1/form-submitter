@@ -1,0 +1,9 @@
+# config/app_settings.yaml
+mode: classic
+target_url: "https://docs.google.com/forms/d/e/1FAIpQLSf_dxIC9GGkMTTzO_HGnWZb69deAy5tbrIBG8jILyIcMIL12A/viewform"
+timeout: 30
+max_retries: 3
+delay_min: 2.0
+delay_max: 7.0
+start_time: null
+count: 1

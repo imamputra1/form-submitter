@@ -48,11 +48,23 @@ class Engine:
 
     def parse_form(self) -> ParsedForm:
         """Fetch and parse Google Form from URL."""
+        if self._parsed_form:
+            return self._parsed_form
+
         logger.info(f"Fetching form from {self._url}")
         fetcher = GFormNetworkFetcher()
         html = fetcher.fetch(self._url)
         raw_js = extract_fb_public_load_data(html)
         raw_data = sanitize_fb_data(raw_js)
+
+        try:
+            page_breaks = sum(1 for item in raw_data[1][1] if isinstance(item, list) and len(item) > 3 and item[3] == 8)
+        except Exception as e:
+            logger.warning(f"Gagal menghitung halaman, default ke 0: {e}")
+            page_breaks = 0
+        
+        self._page_count = page_breaks
+
         self._parsed_form = map_raw_to_parsed_form(raw_data)
         logger.info(f"Parsed form: {self._parsed_form.title} with {len(self._parsed_form.fields)} fields")
         return self._parsed_form
@@ -71,34 +83,33 @@ class Engine:
 
     def submit(self) -> bool:
         """Submit payload to Google Form."""
+        # 1. Gunakan 'is None' agar linter tahu variabel ini 100% aman
         if self._payload is None:
-            raise RuntimeError("Payload not generated. Call generate_payload() first.")
+            raise RuntimeError("Payload empty. Call generate_payload() first.")
         if self._config is None:
-            raise RuntimeError("Config not loaded. Call load_configs() first.")
+            raise RuntimeError("Config not loaded.")
 
         logger.info("Submitting form...")
+        
+        # 2. Hapus parameter timeout & max_retries dari sini
         submitter = FormSubmitter()
 
-        page_count = self._count_pages()
-        if page_count > 0:
-            response = submitter.submit_progressive(
-                self._url,
-                [self._payload],
-            )
-        else:
-            response = submitter.submit_linear_bypass(
-                self._url,
-                self._payload,
-                page_count=0,
-            )
+        response = submitter.submit_linear_bypass(
+            self._url,
+            self._payload,
+            page_count=self._count_pages(),
+        )
 
-        result = submitter.is_submission_successful(response.text)
-        logger.info(f"Submission result: {result}")
-        return result
+        is_success = submitter.is_submission_successful(response.text)
+        if is_success:
+            logger.info("Submission successful!")
+        else:
+            logger.error("Submission failed: success criteria not met.")
+        return is_success
 
     def _count_pages(self) -> int:
         """Count pages from raw HTML (placeholder, actual count from parsed data)."""
-        return 0
+        return getattr(self, '_page_count', 0)
 
     def run(self) -> bool:
         """Execute full pipeline: config -> parse -> payload -> submit.

@@ -4,7 +4,7 @@ from __future__ import annotations
 import random
 from typing import Any
 
-from core.models import FormField, ParsedForm, RuleDistribution
+from core.models import ParsedForm, RuleDistribution
 from strategies.base_strategy import BaseStrategy
 from strategies.faker_generator import FakerGenerator
 from strategies.probability_engine import weighted_choice
@@ -27,15 +27,7 @@ class ClassicStrategy(BaseStrategy):
         parsed_form: ParsedForm,
         rules: RuleDistribution,
     ) -> dict[str, Any]:
-        """Generate payload combining rule resolver and data generator.
-
-        Args:
-            parsed_form: Parsed form with entry IDs and field metadata.
-            rules: Rule distribution configuration.
-
-        Returns:
-            Dictionary mapping entry_id to generated answer value.
-        """
+        """Generate payload combining rule resolver and data generator."""
         generator = self._generator
         if generator is None and rules.global_seed is not None:
             generator = FakerGenerator(seed=rules.global_seed)
@@ -50,6 +42,28 @@ class ClassicStrategy(BaseStrategy):
         payload: dict[str, Any] = {}
 
         for field in parsed_form.fields:
+            # 0. Ekstrak aturan spesifik dari YAML untuk ID pertanyaan ini
+            rule = next((r for r in rules.form_schema.questions if r.question_id == field.entry_id), None)
+
+            # 1. PRIORITAS UTAMA: Patuhi YAML jika menggunakan random_weighted dan ada opsi (mengatasi fallback TEXT)
+            if rule and rule.fill_strategy == "random_weighted" and rule.options:
+                opts = [opt.option_text for opt in rule.options]
+                w = [opt.weight for opt in rule.options]
+                selected_option = weighted_choice(opts, w, seed=None)
+                
+                # Pastikan format output sesuai dengan kebutuhan Google (Checkbox butuh list)
+                if field.field_type == "CHECKBOX" or rule.question_type == "checkbox":
+                    payload[field.entry_id] = [selected_option]
+                else:
+                    payload[field.entry_id] = selected_option
+                continue
+
+            # 2. PRIORITAS KEDUA: Jika YAML secara eksplisit memaksa Faker tertentu
+            if rule and rule.fill_strategy.startswith("faker_"):
+                payload[field.entry_id] = generator.generate(field.title, "TEXT")
+                continue
+
+            # 3. JIKA TIDAK ADA DI YAML ATAU TIDAK MATCH: Fallback ke logika bawaan Parser
             if field.field_type in {"RADIO", "DROPDOWN", "SCALE"}:
                 if field.options:
                     weights = resolver.resolve_for_field(field)
