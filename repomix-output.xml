@@ -1,0 +1,5834 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+adapters/
+  __init__.py
+  config_loader.py
+  fingerprint.py
+  form_submitter.py
+  gform_parser.py
+  network_fetcher.py
+  payload_builder.py
+  token_extractor.py
+config/
+  app_settings.yaml
+  app_settings.yaml.example
+  form_rules.yaml
+  form_rules.yaml.example
+  submitter_config.yaml
+  submitter_config.yaml.example
+  word_bank.yaml
+core/
+  __init__.py
+  engine.py
+  models.py
+  persona.py
+  scheduler.py
+strategies/
+  __init__.py
+  ai_strategy.py
+  base_strategy.py
+  classic_strategy.py
+  faker_generator.py
+  probability_engine.py
+  rule_resolver.py
+tests/
+  __init__.py
+  test_audit.py
+  test_cli.py
+  test_config_loader.py
+  test_config_models.py
+  test_engine.py
+  test_faker_generator.py
+  test_fingerprint.py
+  test_form_submitter.py
+  test_gform_parser.py
+  test_integration.py
+  test_models.py
+  test_network_fetcher.py
+  test_payload_builder.py
+  test_persona.py
+  test_resilience.py
+  test_scheduler.py
+  test_strategies.py
+  test_stress_parser.py
+  test_token_extractor.py
+  test_utils.py
+utils/
+  __init__.py
+  get_ids.py
+  json_schema_dump.py
+  payload_dry_run.py
+  proxy_checker.py
+.gitignore
+.python-version
+debug_mutant.json
+main.py
+pyproject.toml
+README.md
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="config/word_bank.yaml">
+# config/word_bank.yaml
+word_bank:
+  gender:
+    - "Laki-laki"
+    - "Perempuan"
+
+  age_by_education:
+    SMA: [18, 19, 20, 21]
+    D3: [20, 21, 22, 23]
+    S1: [21, 22, 23, 24, 25]
+    S2: [24, 25, 26, 27, 28]
+    S3: [27, 28, 29, 30, 31]
+
+  education_by_gender:
+    Laki-laki:
+      weights: [0.10, 0.15, 0.50, 0.20, 0.05]
+      values: [SMA, D3, S1, S2, S3]
+    Perempuan:
+      weights: [0.10, 0.15, 0.50, 0.20, 0.05]
+      values: [SMA, D3, S1, S2, S3]
+
+  first_names:
+    Laki-laki:
+      - Adi
+      - Budi
+      - Cahyo
+      - Dedi
+      - Eko
+      - Fajar
+      - Galih
+      - Hendra
+      - Indra
+      - Joko
+    Perempuan:
+      - Ani
+      - Budi
+      - Citra
+      - Dewi
+      - Eka
+      - Fitri
+      - Gita
+      - Hani
+      - Indah
+      - Joko
+
+  last_names:
+    - Susanto
+    - Wijaya
+    - Kusuma
+    - Pratama
+    - Sari
+    - Hidayat
+    - Putri
+    - Ramadhan
+    - Setyawan
+    - Utami
+
+  phone_prefix:
+    Jakarta: ["0812", "0813", "0821", "0856"]
+    Depok: ["0812", "0856", "0896"]
+    Bogor: ["0813", "0821", "0857"]
+    Bekasi: ["0812", "0856", "0895"]
+    Tangerang: ["0813", "0822", "0857"]
+
+  domicile:
+    weights: [0.25, 0.25, 0.20, 0.15, 0.15]
+    values: [Depok, Bogor, Bekasi, Tangerang, Jakarta]
+
+  work_location_by_domicile:
+    Depok:
+      weights: [0.60, 0.30, 0.10]
+      values: [Jakarta Selatan, Jakarta Pusat, Jakarta Barat]
+    Bogor:
+      weights: [0.50, 0.30, 0.20]
+      values: [Jakarta Selatan, Jakarta Pusat, Jakarta Barat]
+    Bekasi:
+      weights: [0.40, 0.40, 0.20]
+      values: [Jakarta Pusat, Jakarta Selatan, Jakarta Barat]
+    Tangerang:
+      weights: [0.50, 0.30, 0.20]
+      values: [Jakarta Barat, Jakarta Selatan, Jakarta Pusat]
+    Jakarta:
+      weights: [0.40, 0.35, 0.25]
+      values: [Jakarta Selatan, Jakarta Pusat, Jakarta Barat]
+
+  station_by_domicile:
+    Depok:
+      origin: [Depok, Depok Baru, Citayam, Pondok Cina]
+      destination: [Manggarai, Sudirman, Tanah Abang]
+    Bogor:
+      origin: [Bogor, Bogor Paledang, Cibinong]
+      destination: [Manggarai, Sudirman, Tanah Abang]
+    Bekasi:
+      origin: [Bekasi, Kranji, Pondok Kopi]
+      destination: [Manggarai, Sudirman, Tanah Abang]
+    Tangerang:
+      origin: [Tangerang, Batu Ceper, Tanah Tinggi]
+      destination: [Duri, Tanah Abang, Kampung Bandan]
+    Jakarta:
+      origin: [Manggarai, Sudirman, Tanah Abang]
+      destination: [Manggarai, Sudirman, Tanah Abang]
+
+  krl_line_by_origin:
+    Depok: [Bogor Line]
+    Depok Baru: [Bogor Line]
+    Citayam: [Bogor Line]
+    Pondok Cina: [Bogor Line]
+    Bogor: [Bogor Line]
+    Bogor Paledang: [Bogor Line]
+    Cibinong: [Bogor Line]
+    Bekasi: [Cikarang Line]
+    Kranji: [Cikarang Line]
+    Pondok Kopi: [Cikarang Line]
+    Tangerang: [Tangerang Line]
+    Batu Ceper: [Tangerang Line]
+    Tanah Tinggi: [Tangerang Line]
+    Manggarai: [Bogor Line, Cikarang Line]
+    Sudirman: [Bogor Line, Cikarang Line]
+    Tanah Abang: [Tangerang Line]
+    Duri: [Tangerang Line]
+    Kampung Bandan: [Tangerang Line]
+
+  commute_duration:
+    weights: [0.20, 0.50, 0.30]
+    values: [60, 90, 120]
+
+  work_mode:
+    weights: [0.80, 0.20]
+    values: [Work From Office (WFO), Hybrid]
+
+  job_sector:
+    weights: [0.25, 0.20, 0.20, 0.20, 0.15]
+    values: [Administrasi, IT / Teknologi, Keuangan, Pemasaran / Marketing, HRD]
+
+  informed_consent:
+    - "Ya, saya bersedia berpartisipasi"
+</file>
+
+<file path="core/persona.py">
+# core/engine.py
+from __future__ import annotations
+
+import logging
+from pathlib import Path
+from typing import Any
+
+from adapters.config_loader import load_app_settings, load_form_rules, load_submitter_config
+from adapters.form_submitter import FormSubmitter
+from adapters.gform_parser import (
+    extract_fb_public_load_data,
+    map_raw_to_parsed_form,
+    sanitize_fb_data,
+)
+from adapters.network_fetcher import GFormNetworkFetcher
+from core.models import (
+    AppSettings,
+    GFormFetchError,
+    GFormMappingError,
+    GFormParseError,
+    GFormSubmitError,
+    ParsedForm,
+    RuleDistribution,
+    SubmitterConfig,
+)
+from core.persona import PersonaEngine
+from strategies.base_strategy import BaseStrategy
+from strategies.classic_strategy import ClassicStrategy
+
+logger = logging.getLogger(__name__)
+
+
+class Engine:
+    """Facade orchestrating config loading, parsing, payload generation, and submission."""
+
+    def __init__(
+        self,
+        url: str,
+        config_path: str | Path = "config/app_settings.yaml",
+        rules_path: str | Path = "config/form_rules.yaml",
+        submitter_path: str | Path = "config/submitter_config.yaml",
+        strategy: BaseStrategy | None = None,
+        persona_engine: PersonaEngine | None = None,
+    ) -> None:
+        self._url = url
+        self._config_path = Path(config_path)
+        self._rules_path = Path(rules_path)
+        self._submitter_path = Path(submitter_path)
+        self._persona_engine = persona_engine
+        self._strategy = strategy or ClassicStrategy(
+            persona_engine=self._persona_engine
+        )
+        self._config: AppSettings | None = None
+        self._rules: RuleDistribution | None = None
+        self._submitter_config: SubmitterConfig | None = None
+        self._parsed_form: ParsedForm | None = None
+        self._payload: dict[str, Any] | None = None
+        self._page_count: int = 0
+
+    def load_configs(self) -> None:
+        """Load all three YAML configs into Pydantic models."""
+        logger.info("Loading configurations...")
+        self._config = load_app_settings(self._config_path)
+        self._rules = load_form_rules(self._rules_path)
+        self._submitter_config = load_submitter_config(self._submitter_path)
+        logger.info("Configurations loaded successfully.")
+
+    def parse_form(self) -> ParsedForm:
+        """Fetch and parse Google Form from URL with dynamic page detection."""
+        logger.info(f"Fetching form from {self._url}")
+        fetcher = GFormNetworkFetcher()
+        html = fetcher.fetch(self._url)
+        raw_js = extract_fb_public_load_data(html)
+        raw_data = sanitize_fb_data(raw_js)
+
+        self._page_count = self._count_page_breaks(raw_data)
+        logger.info(f"Detected {self._page_count} page breaks")
+
+        self._parsed_form = map_raw_to_parsed_form(raw_data)
+        logger.info(
+            f"Parsed form: {self._parsed_form.title} with "
+            f"{len(self._parsed_form.fields)} fields"
+        )
+        return self._parsed_form
+
+    @staticmethod
+    def _count_page_breaks(raw_data: Any) -> int:
+        """Count page break items (type 8) in raw FB data."""
+        try:
+            if isinstance(raw_data, list) and len(raw_data) > 1:
+                questions = raw_data[1][1]
+                if isinstance(questions, list):
+                    return sum(
+                        1
+                        for item in questions
+                        if isinstance(item, list)
+                        and len(item) > 3
+                        and item[3] == 8
+                    )
+        except (IndexError, TypeError):
+            pass
+        return 0
+
+    def generate_payload(self) -> dict[str, Any]:
+        """Generate submission payload using configured strategy."""
+        if self._parsed_form is None:
+            raise RuntimeError("Form not parsed. Call parse_form() first.")
+        if self._rules is None:
+            raise RuntimeError("Rules not loaded. Call load_configs() first.")
+
+        logger.info("Generating payload via strategy...")
+        self._payload = self._strategy.generate_payload(self._parsed_form, self._rules)
+        logger.info(f"Payload generated with {len(self._payload)} entries")
+        return self._payload
+
+    def submit(self) -> bool:
+        """Submit payload to Google Form."""
+        if self._payload is None:
+            raise RuntimeError("Payload not generated. Call generate_payload() first.")
+        if self._config is None:
+            raise RuntimeError("Config not loaded. Call load_configs() first.")
+
+        logger.info("Submitting form...")
+        submitter = FormSubmitter()
+
+        if self._page_count > 0:
+            response = submitter.submit_progressive(
+                self._url,
+                [self._payload],
+            )
+        else:
+            response = submitter.submit_linear_bypass(
+                self._url,
+                self._payload,
+                page_count=self._page_count,
+            )
+
+        result = submitter.is_submission_successful(response.text)
+        logger.info(f"Submission result: {result}")
+        return result
+
+    def run(self) -> bool:
+        """Execute full pipeline: config -> parse -> payload -> submit."""
+        try:
+            self.load_configs()
+            self.parse_form()
+            self.generate_payload()
+            return self.submit()
+        except (GFormFetchError, GFormParseError, GFormMappingError, GFormSubmitError) as exc:
+            logger.error(f"Pipeline failed: {exc}")
+            raise
+        except Exception as exc:
+            logger.exception(f"Unexpected error in pipeline: {exc}")
+            raise
+
+    def override_seed(self, seed: int) -> None:
+        """Override global seed at runtime."""
+        if self._rules is not None:
+            self._rules.global_seed = seed
+            logger.info(f"Global seed overridden to {seed}")
+
+    def override_rule(self, field_title: str, forced_value: str) -> None:
+        """Force a specific value for a field by title match at runtime."""
+        if self._rules is None:
+            raise RuntimeError("Rules not loaded. Call load_configs() first.")
+        self._rules.distributions[field_title] = [1.0]
+        logger.info(f"Forced rule override for '{field_title}' -> {forced_value}")
+</file>
+
+<file path="tests/test_persona.py">
+# tests/test_persona.py
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from core.persona import PersonaEngine
+
+
+class TestPersonaEngine:
+    def test_generate_persona_structure(self, tmp_path: Path) -> None:
+        bank = {
+            "word_bank": {
+                "gender": ["Laki-laki", "Perempuan"],
+                "age_by_education": {"S1": [22, 23, 24]},
+                "education_by_gender": {
+                    "Laki-laki": {"weights": [1.0], "values": ["S1"]},
+                    "Perempuan": {"weights": [1.0], "values": ["S1"]},
+                },
+                "first_names": {
+                    "Laki-laki": ["Budi"],
+                    "Perempuan": ["Ani"],
+                },
+                "last_names": ["Wijaya"],
+                "phone_prefix": {
+                    "Depok": ["0812"],
+                },
+                "domicile": {"weights": [1.0], "values": ["Depok"]},
+                "work_location_by_domicile": {
+                    "Depok": {"weights": [1.0], "values": ["Jakarta Selatan"]},
+                },
+                "station_by_domicile": {
+                    "Depok": {
+                        "origin": ["Depok"],
+                        "destination": ["Manggarai"],
+                    },
+                },
+                "krl_line_by_origin": {
+                    "Depok": ["Bogor Line"],
+                },
+                "commute_duration": {"weights": [1.0], "values": [90]},
+                "work_mode": {"weights": [1.0], "values": ["WFO"]},
+                "job_sector": {"weights": [1.0], "values": ["IT"]},
+                "informed_consent": ["Ya"],
+            }
+        }
+        bank_file = tmp_path / "word_bank.yaml"
+        import yaml
+        with bank_file.open("w", encoding="utf-8") as f:
+            yaml.dump(bank, f)
+
+        engine = PersonaEngine(word_bank_path=bank_file, seed=42)
+        persona = engine.generate_persona()
+
+        assert persona["gender"] in {"Laki-laki", "Perempuan"}
+        assert persona["education"] == "S1"
+        assert persona["age"] in {22, 23, 24}
+        assert persona["full_name"] == f"{persona['first_name']} Wijaya"
+        assert persona["domicile"] == "Depok"
+        assert persona["work_location"] == "Jakarta Selatan"
+        assert persona["origin_station"] == "Depok"
+        assert persona["destination_station"] == "Manggarai"
+        assert persona["krl_line"] == "Bogor Line"
+        assert persona["commute_duration"] == 90
+        assert persona["work_mode"] == "WFO"
+        assert persona["job_sector"] == "IT"
+        assert persona["informed_consent"] == "Ya"
+        assert len(persona["phone"]) == 12
+
+    def test_get_attribute_name(self, tmp_path: Path) -> None:
+        bank = {
+            "word_bank
+</file>
+
+<file path="adapters/__init__.py">
+
+</file>
+
+<file path="adapters/fingerprint.py">
+# adapters/fingerprint.py
+from __future__ import annotations
+
+import random
+
+
+class FingerprintRotator:
+    """Rotates browser fingerprints to avoid detection."""
+
+    _USER_AGENTS: list[str] = [
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36",
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:121.0) Gecko/20100101 Firefox/121.0",
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2 Safari/605.1.15",
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Edg/120.0.0.0",
+        "Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    ]
+
+    _SEC_CH_UA: dict[str, str] = {
+        "Chrome": '"Not_A Brand";v="8", "Chromium";v="120", "Google Chrome";v="120"',
+        "Firefox": "",
+        "Safari": '"Not_A Brand";v="8", "Safari";v="17"',
+        "Edg": '"Not_A Brand";v="8", "Chromium";v="120", "Microsoft Edge";v="120"',
+    }
+
+    def rotate(self) -> dict[str, str]:
+        """Generate a random browser fingerprint with matching headers."""
+        ua = random.choice(self._USER_AGENTS)
+        sec_ch_ua = self._resolve_sec_ch_ua(ua)
+        platform = self._extract_platform(ua)
+
+        headers: dict[str, str] = {
+            "User-Agent": ua,
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+            "Accept-Language": random.choice([
+                "en-US,en;q=0.5",
+                "id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7",
+                "en-GB,en;q=0.9",
+            ]),
+            "Accept-Encoding": "gzip, deflate, br",
+            "DNT": "1",
+            "Connection": "keep-alive",
+            "Upgrade-Insecure-Requests": "1",
+            "Sec-Fetch-Dest": "document",
+            "Sec-Fetch-Mode": "navigate",
+            "Sec-Fetch-Site": "same-origin",
+            "Sec-Fetch-User": "?1",
+            "Cache-Control": "max-age=0",
+            "Sec-Ch-Ua-Platform": platform,
+            "Sec-Ch-Ua-Mobile": "?0" if "Mobile" not in ua else "?1",
+        }
+
+        if sec_ch_ua:
+            headers["Sec-Ch-Ua"] = sec_ch_ua
+
+        return headers
+
+    def _resolve_sec_ch_ua(self, ua: str) -> str:
+        for key, value in self._SEC_CH_UA.items():
+            if key in ua:
+                return value
+        return self._SEC_CH_UA["Chrome"]
+
+    def _extract_platform(self, ua: str) -> str:
+        if "Windows" in ua:
+            return '"Windows"'
+        if "Macintosh" in ua or "Mac OS" in ua:
+            return '"macOS"'
+        if "Linux" in ua:
+            return '"Linux"'
+        if "Android" in ua:
+            return '"Android"'
+        if "iPhone" in ua or "iPad" in ua:
+            return '"iOS"'
+        return '""'
+</file>
+
+<file path="adapters/payload_builder.py">
+# adapters/payload_builder.py
+from __future__ import annotations
+
+from typing import Any
+
+
+def build_submission_payload(
+    answers: dict[str, Any],
+    tokens: dict[str, str],
+    page_history: str | None = None,
+) -> dict[str, Any]:
+    """Merge answers with hidden tokens into final POST payload.
+
+    Args:
+        answers: Mapping of entry IDs to generated values.
+        tokens: Hidden session tokens (fbzx, draftResponse, etc.).
+        page_history: Comma-separated page indices for multi-page bypass.
+
+    Returns:
+        Combined dictionary ready for x-www-form-urlencoded encoding.
+    """
+    payload: dict[str, Any] = {}
+    payload.update(tokens)
+    payload.update(answers)
+
+    if page_history is not None:
+        payload["pageHistory"] = page_history
+
+    return payload
+</file>
+
+<file path="config/app_settings.yaml.example">
+# config/app_settings.yaml
+mode: classic
+target_url: "https://docs.google.com/forms/d/e/1FAIpQLSf_dxIC9GGkMTTzO_HGnWZb69deAy5tbrIBG8jILyIcMIL12A/viewform"
+timeout: 30
+max_retries: 3
+delay_min: 2.0
+delay_max: 7.0
+start_time: null
+count: 1
+</file>
+
+<file path="config/form_rules.yaml.example">
+# config/form_rules.yaml
+form_schema:
+  form_id: "demo_form_001"
+  title: "Stress Test Form"
+  questions:
+    - question_id: "q1_satisfaction"
+      question_type: "radio"
+      required: true
+      options:
+        - option_text: "Very Satisfied"
+          weight: 0.40
+        - option_text: "Satisfied"
+          weight: 0.30
+        - option_text: "Neutral"
+          weight: 0.20
+        - option_text: "Dissatisfied"
+          weight: 0.10
+      fill_strategy: "random_weighted"
+      target_count: 100
+
+    - question_id: "q2_feedback"
+      question_type: "text"
+      required: false
+      options: []
+      fill_strategy: "faker_paragraph"
+      target_count: 100
+
+global_seed: 42
+distributions:
+  q1_satisfaction: [0.40, 0.30, 0.20, 0.10]
+
+section_rules:
+  "Satisfaction.*": [0.50, 0.30, 0.15, 0.05]
+
+global_default_weights: [0.25, 0.25, 0.25, 0.25]
+</file>
+
+<file path="config/submitter_config.yaml">
+# config/submitter_config.yaml
+faker_locale: "id_ID"
+keyword_map:
+  nama: name
+  email: email
+  telepon: phone_number
+  alamat: address
+  tanggal: date
+  waktu: time
+  perusahaan: company
+  jabatan: job
+  cerita: paragraph
+  pengalaman: paragraph
+  ulasan: paragraph
+  feedback: paragraph
+  komentar: paragraph
+  esai: paragraph
+  essay: paragraph
+  paragraf: paragraph
+  textarea: paragraph
+fallback_values:
+  text: "Sample text"
+  email: "test@example.com"
+  phone: "081234567890"
+  date: "2025-05-25"
+  time: "10:00"
+user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+referer: ""
+</file>
+
+<file path="config/submitter_config.yaml.example">
+# config/submitter_config.yaml
+faker_locale: "id_ID"
+keyword_map:
+  nama: name
+  email: email
+  telepon: phone_number
+  alamat: address
+  tanggal: date
+  waktu: time
+  perusahaan: company
+  jabatan: job
+  cerita: paragraph
+  pengalaman: paragraph
+  ulasan: paragraph
+  feedback: paragraph
+  komentar: paragraph
+  esai: paragraph
+  essay: paragraph
+  paragraf: paragraph
+  textarea: paragraph
+fallback_values:
+  text: "Sample text"
+  email: "test@example.com"
+  phone: "081234567890"
+  date: "2025-05-25"
+  time: "10:00"
+user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+referer: ""
+</file>
+
+<file path="core/__init__.py">
+
+</file>
+
+<file path="core/scheduler.py">
+# core/scheduler.py
+from __future__ import annotations
+
+import logging
+import random
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime
+from typing import Any, Callable
+
+logger = logging.getLogger(__name__)
+
+
+class ConcurrencyScheduler:
+    """Thread-safe scheduler for parallel form submissions with jitter and time-awareness."""
+
+    def __init__(
+        self,
+        max_workers: int = 4,
+        delay_min: float = 0.5,
+        delay_max: float = 2.0,
+        start_time: datetime | None = None,
+    ) -> None:
+        self._max_workers = max_workers
+        self._delay_min = delay_min
+        self._delay_max = delay_max
+        self._start_time = start_time
+        self._lock = threading.Lock()
+        self._results: list[bool] = []
+        self._seed_counter = 0
+
+    def _compute_jitter(self) -> float:
+        """Calculate random delay within configured bounds."""
+        return random.uniform(self._delay_min, self._delay_max)
+
+    def _wait_until_start(self) -> None:
+        """Block until configured start_time is reached."""
+        if self._start_time is None:
+            return
+        now = datetime.now()
+        if now < self._start_time:
+            wait_seconds = (self._start_time - now).total_seconds()
+            logger.info(f"Waiting {wait_seconds:.1f}s until start_time...")
+            time.sleep(wait_seconds)
+
+    def _next_seed(self) -> int:
+        """Thread-safe seed generation to prevent race conditions."""
+        with self._lock:
+            seed = self._seed_counter
+            self._seed_counter += 1
+            return seed
+
+    def _execute_single(
+        self,
+        task_fn: Callable[[int], bool],
+        index: int,
+    ) -> bool:
+        """Execute one task with jitter delay and isolated seed."""
+        self._wait_until_start()
+        jitter = self._compute_jitter()
+        time.sleep(jitter)
+
+        seed = self._next_seed()
+        logger.debug(f"Worker {index}: seed={seed}, jitter={jitter:.2f}s")
+
+        try:
+            result = task_fn(seed)
+            with self._lock:
+                self._results.append(result)
+            return result
+        except Exception as exc:
+            logger.error(f"Worker {index} failed: {exc}")
+            with self._lock:
+                self._results.append(False)
+            return False
+
+    def run(
+        self,
+        task_fn: Callable[[int], bool],
+        count: int,
+    ) -> list[bool]:
+        """Distribute count tasks across thread pool.
+
+        Args:
+            task_fn: Function accepting seed int, returning bool.
+            count: Total number of submissions to execute.
+
+        Returns:
+            List of boolean results per task.
+        """
+        self._results = []
+        logger.info(f"Scheduling {count} tasks across {self._max_workers} workers")
+
+        with ThreadPoolExecutor(max_workers=self._max_workers) as executor:
+            futures = {
+                executor.submit(self._execute_single, task_fn, i): i
+                for i in range(count)
+            }
+
+            for future in as_completed(futures):
+                idx = futures[future]
+                try:
+                    future.result()
+                except Exception as exc:
+                    logger.error(f"Future {idx} unhandled exception: {exc}")
+
+        return self._results
+
+    def get_success_rate(self) -> float:
+        """Calculate percentage of successful submissions."""
+        if not self._results:
+            return 0.0
+        return sum(self._results) / len(self._results) * 100.0
+</file>
+
+<file path="strategies/ai_strategy.py">
+# strategies/ai_strategy.py
+from __future__ import annotations
+
+from typing import Any
+
+from core.models import ParsedForm, RuleDistribution
+from strategies.base_strategy import BaseStrategy
+
+
+class AIStrategy(BaseStrategy):
+    """AI-powered form filling strategy (placeholder for future implementation)."""
+
+    def generate_payload(
+        self,
+        parsed_form: ParsedForm,
+        rules: RuleDistribution,
+    ) -> dict[str, Any]:
+        """Generate payload using AI generation (not yet implemented).
+
+        Raises:
+            NotImplementedError: Always, until AI integration is built.
+        """
+        raise NotImplementedError(
+            "AI strategy payload generation is not yet implemented. "
+            "Use ClassicStrategy for deterministic filling."
+        )
+</file>
+
+<file path="strategies/base_strategy.py">
+# strategies/base_strategy.py
+from __future__ import annotations
+
+from abc import ABC, abstractmethod
+from typing import Any
+
+from core.models import ParsedForm, RuleDistribution
+
+
+class BaseStrategy(ABC):
+    """Abstract base class for form filling strategies."""
+
+    @abstractmethod
+    def generate_payload(
+        self,
+        parsed_form: ParsedForm,
+        rules: RuleDistribution,
+    ) -> dict[str, Any]:
+        """Generate submission payload from parsed form and rules.
+
+        Args:
+            parsed_form: Parsed form structure with entry IDs.
+            rules: Rule distribution with weights and strategies.
+
+        Returns:
+            Dictionary mapping entry IDs to generated values.
+        """
+        ...
+</file>
+
+<file path="strategies/faker_generator.py">
+# strategies/faker_generator.py
+from __future__ import annotations
+
+import re
+
+from faker import Faker
+
+
+class FakerGenerator:
+    """Deterministic synthetic data generator with Indonesian locale."""
+
+    _KEYWORD_MAP: dict[str, str] = {
+        r"nama\s+(?:lengkap|depan|anda)|\bnama\b": "name",
+        r"email|e[-]?mail|surel": "email",
+        r"telepon|telp|hp|handphone|nomor\s+telepon|no\s+(?:telp|hp)": "phone_number",
+        r"alamat": "address",
+        r"tanggal\s+lahir|tgl\s+lahir|birth\s*date": "date_of_birth",
+        r"\btanggal\b|\btgl\b|\bdate\b": "date",
+        r"\bwaktu\b|\bjam\b|\btime\b": "time",
+        r"perusahaan|company|instansi|organisasi": "company",
+        r"jabatan|posisi|pekerjaan|profesi|job": "job",
+        r"cerita|pengalaman|ulasan|review|feedback|komentar|esai|essay|paragraf|textarea": "paragraph",
+    }
+
+    def __init__(self, locale: str = "id_ID", seed: int | None = None) -> None:
+        self._faker = Faker(locale)
+        if seed is not None:
+            self._faker.seed_instance(seed)
+
+    def generate(self, title: str, field_type: str) -> str:
+        """Produce synthetic value based on title keyword and field type.
+
+        Args:
+            title: Question title for keyword detection.
+            field_type: Parsed field type (TEXT, DATE, etc.).
+
+        Returns:
+            Generated string value.
+        """
+        category = self._detect_category(title)
+
+        match category:
+            case "name":
+                return self._faker.name()
+            case "email":
+                return self._faker.email()
+            case "phone_number":
+                return self._faker.phone_number()
+            case "address":
+                return self._faker.address().replace("\n", ", ")
+            case "date_of_birth":
+                return self._faker.date_of_birth(minimum_age=18, maximum_age=65).isoformat()
+            case "date":
+                return str(self._faker.date_this_decade())
+            case "time":
+                return self._faker.time()
+            case "company":
+                return self._faker.company()
+            case "job":
+                return self._faker.job()
+            case "paragraph":
+                return self._faker.paragraph(nb_sentences=5)
+            case _:
+                if field_type in {"TEXT", "UNKNOWN"}:
+                    return self._faker.sentence(nb_words=6)
+                return self._faker.word()
+
+    def _detect_category(self, title: str) -> str:
+        lower = title.lower()
+        for pattern, category in self._KEYWORD_MAP.items():
+            if re.search(pattern, lower):
+                return category
+        return "default"
+</file>
+
+<file path="strategies/probability_engine.py">
+# strategies/probability_engine.py
+from __future__ import annotations
+
+import random
+from typing import Any
+
+
+class ProbabilityEngineError(Exception):
+    """Raised when probability calculation fails."""
+
+
+def normalize_weights(weights: list[float]) -> list[float]:
+    """Normalize weight array so sum equals 1.0.
+
+    Args:
+        weights: Raw weight values.
+
+    Returns:
+        Normalized weights summing to 1.0.
+
+    Raises:
+        ProbabilityEngineError: If weights array is empty or sum is zero.
+    """
+    if not weights:
+        raise ProbabilityEngineError("Weights array cannot be empty")
+
+    total = sum(weights)
+    if total == 0:
+        n = len(weights)
+        return [1.0 / n] * n
+
+    return [w / total for w in weights]
+
+
+def weighted_choice(
+    options: list[str],
+    weights: list[float],
+    seed: int | None = None,
+) -> str:
+    """Select one option using weighted random sampling.
+
+    Args:
+        options: Available option texts.
+        weights: Corresponding weight values.
+        seed: Optional random seed for reproducibility.
+
+    Returns:
+        Selected option text.
+
+    Raises:
+        ProbabilityEngineError: If options and weights length mismatch.
+    """
+    if len(options) != len(weights):
+        raise ProbabilityEngineError(
+            f"Options ({len(options)}) and weights ({len(weights)}) length mismatch"
+        )
+
+    if not options:
+        raise ProbabilityEngineError("Options cannot be empty")
+
+    if seed is not None:
+        random.seed(seed)
+
+    normalized = normalize_weights(weights)
+    return random.choices(options, weights=normalized, k=1)[0]
+
+
+def distribute_fallback_weights(
+    options: list[str],
+    primary_weights: dict[str, float],
+) -> list[float]:
+    """Distribute remaining probability evenly among unspecified options.
+
+    Args:
+        options: All available options.
+        primary_weights: Mapping of option text to its assigned weight.
+
+    Returns:
+        Complete weight array aligned with options order.
+    """
+    if not options:
+        raise ProbabilityEngineError("Options cannot be empty")
+
+    assigned_total = sum(primary_weights.get(opt, 0.0) for opt in options)
+    remaining = max(0.0, 1.0 - assigned_total)
+    unassigned = [opt for opt in options if opt not in primary_weights]
+
+    raw_weights: list[float] = []
+    for opt in options:
+        if opt in primary_weights:
+            raw_weights.append(primary_weights[opt])
+        elif unassigned:
+            raw_weights.append(remaining / len(unassigned))
+        else:
+            raw_weights.append(0.0)
+
+    return normalize_weights(raw_weights)
+</file>
+
+<file path="strategies/rule_resolver.py">
+# strategies/rule_resolver.py
+from __future__ import annotations
+
+import re
+from typing import Any
+
+from core.models import FormField, QuestionRule, RuleDistribution
+from strategies.probability_engine import normalize_weights
+
+
+class RuleResolverError(Exception):
+    """Raised when rule resolution fails."""
+
+
+class HierarchicalRuleResolver:
+    """Resolves rules with cascading priority: Specific -> Section -> Global."""
+
+    def __init__(self, rules: RuleDistribution) -> None:
+        self._rules = rules
+
+    def match_section(self, section_title: str) -> list[float] | None:
+        """Find section rule matching title via regex.
+
+        Args:
+            section_title: Title of the form section.
+
+        Returns:
+            Matching weight array or None.
+        """
+        for pattern, weights in self._rules.section_rules.items():
+            if re.search(pattern, section_title, re.IGNORECASE):
+                return weights
+        return None
+
+    def resolve_weights(
+        self,
+        question: QuestionRule,
+        section_title: str = "",
+    ) -> list[float]:
+        """Resolve final weights for a question using hierarchy.
+
+        Priority:
+        1. Question-specific distribution (by question_id)
+        2. Section-level rule (regex match on section_title)
+        3. Global default weights
+        4. Uniform fallback
+
+        Args:
+            question: Question rule from schema.
+            section_title: Optional section title for matching.
+
+        Returns:
+            Weight array aligned with question options.
+        """
+        option_texts = [o.option_text for o in question.options]
+
+        if question.question_id in self._rules.distributions:
+            return _align_weights(
+                self._rules.distributions[question.question_id],
+                len(option_texts),
+            )
+
+        section_weights = self.match_section(section_title) if section_title else None
+        if section_weights is not None:
+            return _align_weights(section_weights, len(option_texts))
+
+        if self._rules.global_default_weights:
+            return _align_weights(self._rules.global_default_weights, len(option_texts))
+
+        n = len(option_texts)
+        return [1.0 / n] * n if n > 0 else []
+
+    def resolve_for_field(self, field: FormField) -> list[float]:
+        """Resolve weights for a parsed form field using entry_id and title.
+
+        Priority:
+        1. Entry-specific distribution (by entry_id)
+        2. Section-level rule (regex match on title)
+        3. Global default weights
+        4. Uniform fallback
+
+        Args:
+            field: Parsed form field with options.
+
+        Returns:
+            Weight array aligned with field options.
+        """
+        option_texts = field.options
+        n = len(option_texts)
+
+        if field.entry_id in self._rules.distributions:
+            return _align_weights(self._rules.distributions[field.entry_id], n)
+
+        section_weights = self.match_section(field.title)
+        if section_weights is not None:
+            return _align_weights(section_weights, n)
+
+        if self._rules.global_default_weights:
+            return _align_weights(self._rules.global_default_weights, n)
+
+        return [1.0 / n] * n if n > 0 else []
+
+
+def _align_weights(weights: list[float], target_length: int) -> list[float]:
+    """Align weight array to target length; normalize to sum 1.0."""
+    if len(weights) < target_length:
+        total = sum(weights)
+        remaining = max(0.0, 1.0 - total)
+        extra_count = target_length - len(weights)
+        weights = list(weights) + [remaining / extra_count] * extra_count
+    elif len(weights) > target_length:
+        weights = weights[:target_length]
+    return normalize_weights(weights)
+</file>
+
+<file path="tests/__init__.py">
+
+</file>
+
+<file path="tests/test_audit.py">
+# tests/test_audit.py
+from __future__ import annotations
+
+import json
+import logging
+import tempfile
+from pathlib import Path
+
+from core.scheduler import ConcurrencyScheduler
+
+
+class TestPostMortemAudit:
+    def test_distribution_audit(self) -> None:
+        """Verify weighted distribution matches target within 5% MoE."""
+        target_weights = [0.4, 0.3, 0.2, 0.1]
+        options = ["A", "B", "C", "D"]
+        counts = {opt: 0 for opt in options}
+
+        def task(seed: int) -> bool:
+            import random
+            random.seed(seed)
+            choice = random.choices(options, weights=target_weights, k=1)[0]
+            counts[choice] += 1
+            return True
+
+        scheduler = ConcurrencyScheduler(max_workers=4, delay_min=0.0, delay_max=0.0)
+        n = 1000
+        scheduler.run(task, count=n)
+
+        for idx, opt in enumerate(options):
+            observed = counts[opt] / n
+            expected = target_weights[idx]
+            moe = abs(observed - expected)
+            assert moe <= 0.05, f"{opt}: observed={observed:.3f}, expected={expected:.3f}, moe={moe:.3f}"
+
+    def test_log_parsing_audit(self) -> None:
+        """Verify log file contains expected submission traces."""
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".log", delete=False) as f:
+            log_path = Path(f.name)
+            handler = logging.FileHandler(log_path)
+            handler.setLevel(logging.INFO)
+            logger = logging.getLogger("test_audit")
+            logger.addHandler(handler)
+            logger.setLevel(logging.INFO)
+
+            logger.info("Submission 1/10 succeeded")
+            logger.info("Submission 2/10 succeeded")
+            logger.warning("Submission 3/10 failed validation")
+
+        content = log_path.read_text(encoding="utf-8")
+        assert "Submission 1/10 succeeded" in content
+        assert "Submission 3/10 failed validation" in content
+        log_path.unlink()
+
+    def test_success_rate_threshold(self) -> None:
+        scheduler = ConcurrencyScheduler(max_workers=2, delay_min=0.0, delay_max=0.0)
+
+        def task(seed: int) -> bool:
+            return seed % 10 != 0
+
+        scheduler.run(task, count=100)
+        rate = scheduler.get_success_rate()
+        assert rate >= 90.0
+
+    def test_audit_json_export(self) -> None:
+        results = {"total": 100, "success": 95, "failed": 5}
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f:
+            json.dump(results, f)
+            path = Path(f.name)
+
+        loaded = json.loads(path.read_text(encoding="utf-8"))
+        assert loaded["success"] / loaded["total"] == 0.95
+        path.unlink()
+</file>
+
+<file path="tests/test_cli.py">
+# tests/test_cli.py
+from __future__ import annotations
+
+from unittest.mock import MagicMock, patch
+
+import pytest
+
+from main import _build_parser, _override_from_cli, main
+
+
+class TestArgparseCLI:
+    def test_help_flag(self, capsys: pytest.CaptureFixture[str]) -> None:
+        parser = _build_parser()
+        with pytest.raises(SystemExit) as exc_info:
+            parser.parse_args(["--help"])
+        assert exc_info.value.code == 0
+
+    def test_url_argument(self) -> None:
+        parser = _build_parser()
+        args = parser.parse_args(["--url", "https://example.com/form"])
+        assert args.url == "https://example.com/form"
+
+    def test_count_argument(self) -> None:
+        parser = _build_parser()
+        args = parser.parse_args(["--count", "100"])
+        assert args.count == 100
+
+    def test_mode_argument(self) -> None:
+        parser = _build_parser()
+        args = parser.parse_args(["--mode", "classic"])
+        assert args.mode == "classic"
+
+    def test_seed_argument(self) -> None:
+        parser = _build_parser()
+        args = parser.parse_args(["--seed", "42"])
+        assert args.seed == 42
+
+    def test_debug_flag(self) -> None:
+        parser = _build_parser()
+        args = parser.parse_args(["--debug"])
+        assert args.debug is True
+
+    def test_short_debug_flag(self) -> None:
+        parser = _build_parser()
+        args = parser.parse_args(["-v"])
+        assert args.debug is True
+
+
+class TestRuntimeOverride:
+    def test_override_url(self) -> None:
+        settings = MagicMock()
+        args = MagicMock(url="https://new.com", count=None, mode=None)
+        _override_from_cli(settings, args)
+        assert settings.target_url == "https://new.com"
+
+    def test_override_count(self) -> None:
+        settings = MagicMock()
+        args = MagicMock(url=None, count=50, mode=None)
+        _override_from_cli(settings, args)
+        assert settings.count == 50
+
+    def test_override_mode(self) -> None:
+        settings = MagicMock()
+        args = MagicMock(url=None, count=None, mode="ai")
+        _override_from_cli(settings, args)
+        assert settings.mode == "ai"
+
+    def test_no_override_when_none(self) -> None:
+        settings = MagicMock()
+        settings.target_url = "https://old.com"
+        settings.count = 10
+        args = MagicMock(url=None, count=None, mode=None)
+        _override_from_cli(settings, args)
+        assert settings.target_url == "https://old.com"
+        assert settings.count == 10
+
+
+class TestMainExecution:
+    @patch("main.load_all_configs")
+    @patch("main.Engine")
+    def test_main_success(self, mock_engine_class, mock_load) -> None:
+        mock_settings = MagicMock()
+        mock_settings.target_url = "https://example.com/form"
+        mock_settings.count = 1
+        mock_rules = MagicMock()
+        mock_submitter = MagicMock()
+        mock_load.return_value = (mock_settings, mock_rules, mock_submitter)
+
+        mock_engine = MagicMock()
+        mock_engine.run.return_value = True
+        mock_engine_class.return_value = mock_engine
+
+        result = main(["--url", "https://example.com/form", "--count", "1"])
+        assert result == 0
+        mock_engine.run.assert_called_once()
+
+    @patch("main.load_all_configs")
+    def test_main_no_url(self, mock_load) -> None:
+        mock_settings = MagicMock()
+        mock_settings.target_url = None
+        mock_settings.count = 1
+        mock_rules = MagicMock()
+        mock_submitter = MagicMock()
+        mock_load.return_value = (mock_settings, mock_rules, mock_submitter)
+
+        result = main(["--count", "1"])
+        assert result == 1
+
+    @patch("main.load_all_configs")
+    @patch("main.Engine")
+    def test_main_submission_failure(self, mock_engine_class, mock_load) -> None:
+        mock_settings = MagicMock()
+        mock_settings.target_url = "https://example.com/form"
+        mock_settings.count = 1
+        mock_rules = MagicMock()
+        mock_submitter = MagicMock()
+        mock_load.return_value = (mock_settings, mock_rules, mock_submitter)
+
+        mock_engine = MagicMock()
+        mock_engine.run.side_effect = Exception("Crash")
+        mock_engine_class.return_value = mock_engine
+
+        result = main(["--url", "https://example.com/form"])
+        assert result == 1
+</file>
+
+<file path="tests/test_config_loader.py">
+# tests/test_config_loader.py
+from pathlib import Path
+
+import pytest
+
+from adapters.config_loader import ConfigLoaderError, load_app_config, load_form_rules
+from core.models import AppConfig, RuleDistribution
+
+
+class TestLoadAppConfig:
+    def test_load_valid_config(self, tmp_path: Path) -> None:
+        config_file = tmp_path / "app_settings.yaml"
+        config_file.write_text(
+            "mode: classic\ntarget_url: https://example.com/form\ntimeout: 10\n",
+            encoding="utf-8",
+        )
+        config = load_app_config(config_file)
+        assert isinstance(config, AppConfig)
+        assert config.timeout == 10
+        assert config.mode.value == "classic"
+
+    def test_load_missing_file(self, tmp_path: Path) -> None:
+        with pytest.raises(ConfigLoaderError):
+            load_app_config(tmp_path / "missing.yaml")
+
+    def test_load_invalid_schema(self, tmp_path: Path) -> None:
+        config_file = tmp_path / "app_settings.yaml"
+        config_file.write_text(
+            "mode: invalid_mode\ntarget_url: https://example.com\n",
+            encoding="utf-8",
+        )
+        with pytest.raises(ConfigLoaderError):
+            load_app_config(config_file)
+
+
+class TestLoadFormRules:
+    def test_load_valid_rules(self, tmp_path: Path) -> None:
+        rules_file = tmp_path / "form_rules.yaml"
+        rules_file.write_text(
+            "form_schema:\n  form_id: f001\n  title: Test\n  questions:\n    - question_id: q1\n      question_type: text\n",
+            encoding="utf-8",
+        )
+        rules = load_form_rules(rules_file)
+        assert isinstance(rules, RuleDistribution)
+        assert rules.form_schema.form_id == "f001"
+
+    def test_load_missing_file(self, tmp_path: Path) -> None:
+        with pytest.raises(ConfigLoaderError):
+            load_form_rules(tmp_path / "missing.yaml")
+
+    def test_load_yaml_syntax_error(self, tmp_path: Path) -> None:
+        rules_file = tmp_path / "form_rules.yaml"
+        rules_file.write_text("form_schema: {invalid", encoding="utf-8")
+        with pytest.raises(ConfigLoaderError):
+            load_form_rules(rules_file)
+</file>
+
+<file path="tests/test_config_models.py">
+# tests/test_config_models.py
+from __future__ import annotations
+
+from datetime import datetime
+
+import pytest
+from pydantic import ValidationError
+
+from core.models import AppSettings, FormRules, SubmitterConfig
+
+
+class TestAppSettings:
+    def test_default_values(self) -> None:
+        settings = AppSettings()
+        assert settings.mode.value == "classic"
+        assert settings.timeout == 30
+        assert settings.max_retries == 3
+        assert settings.delay_min == 0.5
+        assert settings.delay_max == 2.0
+        assert settings.count == 1
+
+    def test_url_validation(self) -> None:
+        with pytest.raises(ValidationError):
+            AppSettings(target_url="not-a-url")
+
+    def test_delay_max_less_than_min_raises(self) -> None:
+        with pytest.raises(ValidationError):
+            AppSettings(delay_min=5.0, delay_max=1.0)
+
+    def test_count_bounds(self) -> None:
+        with pytest.raises(ValidationError):
+            AppSettings(count=0)
+        with pytest.raises(ValidationError):
+            AppSettings(count=10001)
+
+    def test_start_time_optional(self) -> None:
+        settings = AppSettings(start_time=datetime.now())
+        assert settings.start_time is not None
+
+    def test_mode_enum(self) -> None:
+        settings = AppSettings(mode="ai")
+        assert settings.mode.value == "ai"
+
+
+class TestSubmitterConfig:
+    def test_default_locale(self) -> None:
+        config = SubmitterConfig()
+        assert config.faker_locale == "id_ID"
+
+    def test_keyword_map(self) -> None:
+        config = SubmitterConfig(keyword_map={"nama": "name", "email": "email"})
+        assert config.keyword_map["nama"] == "name"
+
+    def test_fallback_values(self) -> None:
+        config = SubmitterConfig(fallback_values={"text": "default"})
+        assert config.fallback_values["text"] == "default"
+
+    def test_user_agent_default(self) -> None:
+        config = SubmitterConfig()
+        assert "Mozilla" in config.user_agent
+
+
+class TestFormRules:
+    def test_seed_validation(self) -> None:
+        with pytest.raises(ValidationError):
+            FormRules(global_seed=-1)
+
+    def test_distributions(self) -> None:
+        from core.models import FormSchema, QuestionRule
+        rules = FormRules(
+            form_schema=FormSchema(
+                form_id="f1",
+                title="Test",
+                questions=[QuestionRule(question_id="q1", question_type="text")],
+            ),
+            distributions={"q1": [0.5, 0.5]},
+        )
+        assert rules.distributions["q1"] == [0.5, 0.5]
+</file>
+
+<file path="tests/test_engine.py">
+# tests/test_engine.py
+from __future__ import annotations
+
+from pathlib import Path
+from unittest.mock import MagicMock, patch
+
+import pytest
+
+from core.engine import Engine
+from core.models import AppConfig, FormField, Mode, ParsedForm
+
+
+class TestEngine:
+    def test_init(self) -> None:
+        engine = Engine("https://example.com/form")
+        assert engine._url == "https://example.com/form"
+
+    @patch("core.engine.load_app_config")
+    @patch("core.engine.load_form_rules")
+    def test_load_configs(self, mock_rules, mock_config) -> None:
+        mock_config.return_value = AppConfig(
+            mode=Mode.CLASSIC, target_url="https://example.com"
+        )
+        mock_rules.return_value = MagicMock()
+
+        engine = Engine("https://example.com/form")
+        engine.load_configs()
+
+        assert engine._config is not None
+        assert engine._config.mode == Mode.CLASSIC
+
+    @patch("core.engine.GFormNetworkFetcher")
+    @patch("core.engine.extract_fb_public_load_data")
+    @patch("core.engine.sanitize_fb_data")
+    @patch("core.engine.map_raw_to_parsed_form")
+    def test_parse_form(self, mock_map, mock_sanitize, mock_extract, mock_fetcher) -> None:
+        mock_fetcher_instance = MagicMock()
+        mock_fetcher_instance.fetch.return_value = "<html>test</html>"
+        mock_fetcher.return_value = mock_fetcher_instance
+
+        mock_extract.return_value = "var FB_PUBLIC_LOAD_DATA_ = []"
+        mock_sanitize.return_value = []
+        expected = ParsedForm(
+            title="Test",
+            fields=[FormField(entry_id="entry.1", title="Q1", field_type="TEXT")],
+        )
+        mock_map.return_value = expected
+
+        engine = Engine("https://example.com/form")
+        result = engine.parse_form()
+
+        assert result.title == "Test"
+        assert len(result.fields) == 1
+</file>
+
+<file path="tests/test_faker_generator.py">
+# tests/test_faker_generator.py
+from __future__ import annotations
+
+from strategies.faker_generator import FakerGenerator
+
+
+class TestFakerGenerator:
+    def test_detect_name_keyword(self) -> None:
+        gen = FakerGenerator(seed=42)
+        result = gen.generate("Nama Lengkap Anda", "TEXT")
+        assert len(result) > 3
+
+    def test_detect_email_keyword(self) -> None:
+        gen = FakerGenerator(seed=42)
+        result = gen.generate("Alamat Email", "TEXT")
+        assert "@" in result
+
+    def test_detect_phone_keyword(self) -> None:
+        gen = FakerGenerator(seed=42)
+        result = gen.generate("Nomor Telepon", "TEXT")
+        assert len(result) > 0
+
+    def test_detect_paragraph_keyword(self) -> None:
+        gen = FakerGenerator(seed=42)
+        result = gen.generate("Ceritakan pengalaman Anda", "TEXT")
+        assert len(result) > 50
+
+    def test_detect_date_keyword(self) -> None:
+        gen = FakerGenerator(seed=42)
+        result = gen.generate("Tanggal Lahir", "TEXT")
+        assert len(result) > 0
+
+    def test_deterministic_with_seed(self) -> None:
+        gen1 = FakerGenerator(seed=42)
+        gen2 = FakerGenerator(seed=42)
+        r1 = gen1.generate("Nama Anda", "TEXT")
+        r2 = gen2.generate("Nama Anda", "TEXT")
+        assert r1 == r2
+
+    def test_default_for_unknown(self) -> None:
+        gen = FakerGenerator(seed=42)
+        result = gen.generate("Random Field XYZ", "TEXT")
+        assert len(result) > 0
+
+    def test_field_type_date(self) -> None:
+        gen = FakerGenerator(seed=42)
+        result = gen.generate("Tanggal", "DATE")
+        assert len(result) > 0
+
+    def test_field_type_time(self) -> None:
+        gen = FakerGenerator(seed=42)
+        result = gen.generate("Waktu", "TIME")
+        assert ":" in result
+</file>
+
+<file path="tests/test_fingerprint.py">
+# tests/test_fingerprint.py
+from __future__ import annotations
+
+from adapters.fingerprint import FingerprintRotator
+
+
+class TestFingerprintRotator:
+    def test_rotate_returns_headers(self) -> None:
+        rotator = FingerprintRotator()
+        headers = rotator.rotate()
+        assert "User-Agent" in headers
+        assert "Accept" in headers
+        assert "Accept-Language" in headers
+
+    def test_user_agent_variation(self) -> None:
+        rotator = FingerprintRotator()
+        uas: set[str] = set()
+        for _ in range(50):
+            headers = rotator.rotate()
+            uas.add(headers["User-Agent"])
+        assert len(uas) > 1
+
+    def test_sec_ch_ua_present_for_chrome(self) -> None:
+        rotator = FingerprintRotator()
+        for _ in range(20):
+            headers = rotator.rotate()
+            if "Chrome" in headers["User-Agent"] and "Edg" not in headers["User-Agent"]:
+                assert "Sec-Ch-Ua" in headers
+                assert "Chromium" in headers["Sec-Ch-Ua"]
+                break
+
+    def test_platform_matches_ua(self) -> None:
+        rotator = FingerprintRotator()
+        for _ in range(50):
+            headers = rotator.rotate()
+            ua = headers["User-Agent"]
+            platform = headers.get("Sec-Ch-Ua-Platform", "")
+            if "Windows" in ua:
+                assert platform == '"Windows"'
+            elif "Macintosh" in ua:
+                assert platform == '"macOS"'
+            elif "Linux" in ua:
+                assert platform == '"Linux"'
+            elif "Android" in ua:
+                assert platform == '"Android"'
+
+    def test_mobile_flag(self) -> None:
+        rotator = FingerprintRotator()
+        found_mobile = False
+        for _ in range(100):
+            headers = rotator.rotate()
+            if "Mobile" in headers["User-Agent"]:
+                assert headers.get("Sec-Ch-Ua-Mobile") == "?1"
+                found_mobile = True
+                break
+        assert found_mobile
+
+    def test_no_cookie_leak_between_rotations(self) -> None:
+        import requests
+        from adapters.form_submitter import FormSubmitter
+
+        submitter = FormSubmitter()
+        session1 = submitter._create_isolated_session()
+        session2 = submitter._create_isolated_session()
+
+        session1.cookies.set("test", "value1")
+        assert "test" not in session2.cookies
+
+    def test_header_consistency(self) -> None:
+        rotator = FingerprintRotator()
+        headers = rotator.rotate()
+        required = {"User-Agent", "Accept", "Accept-Language", "Accept-Encoding"}
+        assert required.issubset(headers.keys())
+</file>
+
+<file path="tests/test_form_submitter.py">
+# tests/test_form_submitter.py
+from __future__ import annotations
+
+from unittest.mock import MagicMock
+
+import pytest
+import requests
+
+from adapters.form_submitter import FormSubmitter
+from core.models import GFormSubmitError
+
+
+class TestFormSubmitter:
+    def test_to_response_url(self) -> None:
+        sub = FormSubmitter(session=MagicMock())
+        result = sub._to_response_url(
+            "https://docs.google.com/forms/d/e/xxx/viewform"
+        )
+        assert result == "https://docs.google.com/forms/d/e/xxx/formResponse"
+
+    def test_submit_success(self) -> None:
+        mock_session = MagicMock()
+        mock_resp = MagicMock()
+        mock_resp.status_code = 200
+        mock_resp.raise_for_status.return_value = None
+        mock_session.post.return_value = mock_resp
+
+        sub = FormSubmitter(session=mock_session)
+        resp = sub.submit("https://example.com/formResponse", {"entry.1": "A"})
+        assert resp.status_code == 200
+        mock_session.post.assert_called_once()
+
+    def test_submit_retry_on_connection_error(self) -> None:
+        mock_session = MagicMock()
+        mock_resp_ok = MagicMock()
+        mock_resp_ok.status_code = 200
+        mock_resp_ok.raise_for_status.return_value = None
+
+        mock_session.post.side_effect = [
+            requests.ConnectionError("fail"),
+            mock_resp_ok,
+        ]
+
+        sub = FormSubmitter(session=mock_session)
+        resp = sub.submit(
+            "https://example.com/formResponse", {"entry.1": "A"}, max_retries=1
+        )
+        assert resp.status_code == 200
+        assert mock_session.post.call_count == 2
+
+    def test_submit_retry_on_read_timeout(self) -> None:
+        mock_session = MagicMock()
+        mock_resp_ok = MagicMock()
+        mock_resp_ok.status_code = 200
+        mock_resp_ok.raise_for_status.return_value = None
+
+        mock_session.post.side_effect = [
+            requests.ReadTimeout("timeout"),
+            mock_resp_ok,
+        ]
+
+        sub = FormSubmitter(session=mock_session)
+        resp = sub.submit(
+            "https://example.com/formResponse", {"entry.1": "A"}, max_retries=1
+        )
+        assert resp.status_code == 200
+        assert mock_session.post.call_count == 2
+
+    def test_submit_retry_exhausted_raises(self) -> None:
+        mock_session = MagicMock()
+        mock_session.post.side_effect = requests.ConnectionError("fail")
+
+        sub = FormSubmitter(session=mock_session)
+        with pytest.raises(GFormSubmitError):
+            sub.submit(
+                "https://example.com/formResponse", {"entry.1": "A"}, max_retries=1
+            )
+
+    def test_submit_http_error_not_retryable(self) -> None:
+        mock_session = MagicMock()
+        mock_resp = MagicMock()
+        mock_resp.status_code = 403
+        mock_resp.raise_for_status.side_effect = requests.HTTPError(
+            response=mock_resp
+        )
+        mock_session.post.return_value = mock_resp
+
+        sub = FormSubmitter(session=mock_session)
+        with pytest.raises(GFormSubmitError):
+            sub.submit("https://example.com/formResponse", {"entry.1": "A"})
+
+    def test_is_submission_successful_indonesian(self) -> None:
+        sub = FormSubmitter(session=MagicMock())
+        html = "<html><body>Tanggapan Anda telah direkam</body></html>"
+        assert sub.is_submission_successful(html) is True
+
+    def test_is_submission_successful_english(self) -> None:
+        sub = FormSubmitter(session=MagicMock())
+        html = "<html><body>Your response has been recorded</body></html>"
+        assert sub.is_submission_successful(html) is True
+
+    def test_is_submission_successful_false(self) -> None:
+        sub = FormSubmitter(session=MagicMock())
+        html = "<html><body>Please fill out this form</body></html>"
+        assert sub.is_submission_successful(html) is False
+
+    def test_submit_linear_bypass(self) -> None:
+        mock_session = MagicMock()
+
+        mock_view_resp = MagicMock()
+        mock_view_resp.text = '<input type="hidden" name="fbzx" value="token123">'
+        mock_view_resp.raise_for_status.return_value = None
+        mock_session.get.return_value = mock_view_resp
+
+        mock_post_resp = MagicMock()
+        mock_post_resp.status_code = 200
+        mock_post_resp.raise_for_status.return_value = None
+        mock_session.post.return_value = mock_post_resp
+
+        sub = FormSubmitter(session=mock_session)
+        answers = {"entry.1": "A", "entry.2": "B"}
+        resp = sub.submit_linear_bypass(
+            "https://example.com/viewform", answers, page_count=2
+        )
+
+        assert resp.status_code == 200
+        call_args = mock_session.post.call_args
+        payload = call_args.kwargs.get("data") or call_args[1].get("data")
+        assert payload["fbzx"] == "token123"
+        assert payload["pageHistory"] == "0,1,2"
+        assert payload["entry.1"] == "A"
+
+    def test_submit_progressive_success_on_first_page(self) -> None:
+        mock_session = MagicMock()
+
+        mock_view_resp = MagicMock()
+        mock_view_resp.text = '<input type="hidden" name="fbzx" value="tok1">'
+        mock_view_resp.raise_for_status.return_value = None
+        mock_session.get.return_value = mock_view_resp
+
+        mock_post_resp = MagicMock()
+        mock_post_resp.text = "<html>Tanggapan Anda telah direkam</html>"
+        mock_post_resp.status_code = 200
+        mock_post_resp.raise_for_status.return_value = None
+        mock_session.post.return_value = mock_post_resp
+
+        sub = FormSubmitter(session=mock_session)
+        result = sub.submit_progressive(
+            "https://example.com/viewform", [{"entry.1": "A"}]
+        )
+        assert result is True
+        assert mock_session.post.call_count == 1
+
+    def test_submit_progressive_multi_page(self) -> None:
+        mock_session = MagicMock()
+
+        view_resp1 = MagicMock()
+        view_resp1.text = '<input type="hidden" name="fbzx" value="tok1">'
+        view_resp1.raise_for_status.return_value = None
+
+        view_resp2 = MagicMock()
+        view_resp2.text = '<input type="hidden" name="fbzx" value="tok2">'
+        view_resp2.raise_for_status.return_value = None
+
+        mock_session.get.side_effect = [view_resp1, view_resp2]
+
+        post_resp1 = MagicMock()
+        post_resp1.text = (
+            '<html>Page 2 <input type="hidden" name="draftResponse" value="dummy_draft_token"></html>'
+        )
+        post_resp1.status_code = 200
+        post_resp1.raise_for_status.return_value = None
+        post_resp1.url = "https://example.com/viewform?page=2"
+
+        post_resp2 = MagicMock()
+        post_resp2.text = "<html>Tanggapan Anda telah direkam</html>"
+        post_resp2.status_code = 200
+        post_resp2.raise_for_status.return_value = None
+
+        mock_session.post.side_effect = [post_resp1, post_resp2]
+
+        sub = FormSubmitter(session=mock_session)
+        answers = [{"entry.1": "A"}, {"entry.2": "B"}]
+        result = sub.submit_progressive("https://example.com/viewform", answers)
+
+        assert result is True
+        assert mock_session.post.call_count == 2
+
+        calls = mock_session.post.call_args_list
+        payload1 = calls[0].kwargs.get("data") or calls[0][1].get("data")
+        payload2 = calls[1].kwargs.get("data") or calls[1][1].get("data")
+        assert payload1["pageHistory"] == "0"
+        assert payload2["pageHistory"] == "0,1"
+</file>
+
+<file path="tests/test_models.py">
+# tests/test_models.py
+import pytest
+from pydantic import ValidationError
+
+from core.models import AppConfig, FormSchema, Mode, OptionWeight, QuestionRule, RuleDistribution
+
+
+class TestAppConfig:
+    def test_default_mode_is_classic(self) -> None:
+        config = AppConfig(target_url="https://example.com/form")
+        assert config.mode == Mode.CLASSIC
+        assert config.timeout == 30
+        assert config.max_retries == 3
+
+    def test_ai_mode_accepted(self) -> None:
+        config = AppConfig(mode=Mode.AI, target_url="https://example.com/form")
+        assert config.mode == Mode.AI
+
+    def test_invalid_url_raises(self) -> None:
+        with pytest.raises(ValidationError):
+            AppConfig(target_url="not-a-url")
+
+    def test_timeout_bounds(self) -> None:
+        with pytest.raises(ValidationError):
+            AppConfig(target_url="https://example.com", timeout=0)
+
+
+class TestFormSchema:
+    def test_valid_schema(self) -> None:
+        schema = FormSchema(
+            form_id="f001",
+            title="Test Form",
+            questions=[
+                QuestionRule(
+                    question_id="q1",
+                    question_type="radio",
+                    options=[OptionWeight(option_text="Yes", weight=0.5)],
+                )
+            ],
+        )
+        assert schema.form_id == "f001"
+        assert len(schema.questions) == 1
+
+
+class TestRuleDistribution:
+    def test_with_global_seed(self) -> None:
+        schema = FormSchema(
+            form_id="f001",
+            title="Test",
+            questions=[QuestionRule(question_id="q1", question_type="text")],
+        )
+        rules = RuleDistribution(form_schema=schema, global_seed=42)
+        assert rules.global_seed == 42
+        assert rules.distributions == {}
+</file>
+
+<file path="tests/test_network_fetcher.py">
+# tests/test_network_fetcher.py
+from __future__ import annotations
+
+from unittest.mock import MagicMock
+
+import pytest
+import requests
+
+from adapters.network_fetcher import GFormNetworkFetcher
+from core.models import GFormFetchError
+
+
+class TestGFormNetworkFetcher:
+    def test_fetch_success(self) -> None:
+        mock_session = MagicMock(spec=requests.Session)
+        mock_session.headers = {}
+        mock_response = MagicMock()
+        mock_response.text = "<html>form</html>"
+        mock_response.status_code = 200
+        mock_response.raise_for_status.return_value = None
+        mock_session.get.return_value = mock_response
+
+        fetcher = GFormNetworkFetcher(session=mock_session)
+        result = fetcher.fetch("https://docs.google.com/forms/d/e/test/viewform")
+
+        assert result == "<html>form</html>"
+        mock_session.get.assert_called_once()
+
+    def test_fetch_404_raises(self) -> None:
+        mock_session = MagicMock(spec=requests.Session)
+        mock_session.headers = {}
+        mock_response = MagicMock()
+        mock_response.status_code = 404
+        mock_response.raise_for_status.side_effect = requests.HTTPError(
+            response=mock_response
+        )
+        mock_session.get.return_value = mock_response
+
+        fetcher = GFormNetworkFetcher(session=mock_session)
+        with pytest.raises(GFormFetchError):
+            fetcher.fetch("https://example.com/form")
+
+    def test_fetch_retry_then_success(self) -> None:
+        mock_session = MagicMock(spec=requests.Session)
+        mock_session.headers = {}
+        mock_response_ok = MagicMock()
+        mock_response_ok.text = "ok"
+        mock_response_ok.status_code = 200
+        mock_response_ok.raise_for_status.return_value = None
+
+        mock_response_err = MagicMock()
+        mock_response_err.status_code = 500
+        mock_response_err.raise_for_status.side_effect = requests.HTTPError(
+            response=mock_response_err
+        )
+
+        mock_session.get.side_effect = [mock_response_err, mock_response_ok]
+
+        fetcher = GFormNetworkFetcher(session=mock_session)
+        result = fetcher.fetch("https://example.com/form", max_retries=1)
+
+        assert result == "ok"
+        assert mock_session.get.call_count == 2
+</file>
+
+<file path="tests/test_payload_builder.py">
+# tests/test_payload_builder.py
+from __future__ import annotations
+
+from adapters.payload_builder import build_submission_payload
+
+
+class TestPayloadBuilder:
+    def test_build_payload_with_answers_and_tokens(self) -> None:
+        answers = {"entry.1": "Yes", "entry.2": ["A", "B"]}
+        tokens = {"fbzx": "abc"}
+        payload = build_submission_payload(answers, tokens)
+        assert payload["entry.1"] == "Yes"
+        assert payload["fbzx"] == "abc"
+        assert "pageHistory" not in payload
+
+    def test_build_with_page_history(self) -> None:
+        payload = build_submission_payload({}, {}, "0,1,2")
+        assert payload["pageHistory"] == "0,1,2"
+
+    def test_answers_override_tokens_on_collision(self) -> None:
+        answers = {"fbzx": "from_answers"}
+        tokens = {"fbzx": "from_tokens"}
+        payload = build_submission_payload(answers, tokens)
+        assert payload["fbzx"] == "from_answers"
+
+    def test_checkbox_list_preserved(self) -> None:
+        answers = {"entry.1": ["X", "Y"]}
+        payload = build_submission_payload(answers, {})
+        assert payload["entry.1"] == ["X", "Y"]
+</file>
+
+<file path="tests/test_resilience.py">
+# tests/test_resilience.py
+from __future__ import annotations
+
+import time
+from datetime import datetime, timedelta
+from unittest.mock import MagicMock, patch
+
+import pytest
+import requests
+
+from adapters.form_submitter import FormSubmitter
+from core.models import GFormFetchError, GFormSubmitError
+from core.scheduler import ConcurrencyScheduler
+from adapters.fingerprint import FingerprintRotator
+
+class TestNetworkChaosSimulation:
+    def test_exponential_backoff_on_connection_error(self) -> None:
+        mock_session = MagicMock()
+        mock_session.headers = {}
+
+        mock_resp_ok = MagicMock()
+        mock_resp_ok.status_code = 200
+        mock_resp_ok.raise_for_status.return_value = None
+
+        mock_session.post.side_effect = [
+            requests.ConnectionError("Connection reset"),
+            requests.ConnectionError("Connection reset"),
+            mock_resp_ok,
+        ]
+
+        submitter = FormSubmitter(session=mock_session)
+        start = time.time()
+        resp = submitter.submit("https://example.com/formResponse", {"entry.1": "A"})
+        elapsed = time.time() - start
+
+        assert resp.status_code == 200
+        assert mock_session.post.call_count == 3
+        assert elapsed >= 3.0
+
+    def test_state_preserved_after_retry(self) -> None:
+        mock_session = MagicMock()
+        mock_session.headers = {}
+
+        mock_resp_ok = MagicMock()
+        mock_resp_ok.status_code = 200
+        mock_resp_ok.raise_for_status.return_value = None
+
+        mock_session.post.side_effect = [
+            requests.ConnectionError("fail"),
+            mock_resp_ok,
+        ]
+
+        submitter = FormSubmitter(session=mock_session)
+        payload = {"entry.1": "A", "entry.2": "B"}
+        resp = submitter.submit("https://example.com/formResponse", payload)
+
+        calls = mock_session.post.call_args_list
+        assert calls[0][1]["data"] == payload
+        assert calls[1][1]["data"] == payload
+
+    def test_fetcher_backoff_on_network_failure(self) -> None:
+        mock_session = MagicMock()
+        mock_session.headers = {}
+
+        mock_resp = MagicMock()
+        mock_resp.status_code = 200
+        mock_resp.raise_for_status.return_value = None
+        mock_resp.text = "<html>ok</html>"
+
+        mock_session.get.side_effect = [
+            requests.ConnectionError("fail"),
+            requests.ConnectionError("fail"),
+            mock_resp,
+        ]
+
+        from adapters.network_fetcher import GFormNetworkFetcher
+        fetcher = GFormNetworkFetcher(session=mock_session)
+        start = time.time()
+        result = fetcher.fetch("https://example.com/viewform")
+        elapsed = time.time() - start
+
+        assert result == "<html>ok</html>"
+        assert mock_session.get.call_count == 3
+        assert elapsed >= 3.0
+
+    def test_chaos_mid_submission_recover(self) -> None:
+        mock_session = MagicMock()
+        mock_session.headers = {}
+
+        mock_resp_ok = MagicMock()
+        mock_resp_ok.status_code = 200
+        mock_resp_ok.raise_for_status.return_value = None
+
+        mock_session.post.side_effect = [
+            requests.ConnectionError("chaos"),
+            mock_resp_ok,
+        ]
+
+        submitter = FormSubmitter(session=mock_session)
+        result = submitter.submit("https://example.com/formResponse", {"entry.1": "A"})
+        assert result.status_code == 200
+
+
+class TestSpikeLoad:
+    def test_spike_load_no_oom(self) -> None:
+        scheduler = ConcurrencyScheduler(max_workers=8, delay_min=0.0, delay_max=0.01)
+
+        def task(seed: int) -> bool:
+            time.sleep(0.001)
+            return True
+
+        results = scheduler.run(task, count=50)
+        assert len(results) == 50
+        assert all(results)
+
+    def test_spike_load_seed_uniqueness(self) -> None:
+        scheduler = ConcurrencyScheduler(max_workers=8, delay_min=0.0, delay_max=0.0)
+        seeds: list[int] = []
+
+        def task(seed: int) -> bool:
+            seeds.append(seed)
+            return True
+
+        scheduler.run(task, count=100)
+        assert len(seeds) == len(set(seeds))
+
+    def test_spike_load_no_race_condition(self) -> None:
+        scheduler = ConcurrencyScheduler(max_workers=16, delay_min=0.0, delay_max=0.0)
+        counter = 0
+
+        def task(seed: int) -> bool:
+            nonlocal counter
+            counter += 1
+            return True
+
+        scheduler.run(task, count=200)
+        assert counter == 200
+
+
+class TestEnduranceSoak:
+    def test_long_running_session_isolation(self) -> None:
+        submitter = FormSubmitter()
+        sessions: list[set[str]] = []
+
+        for _ in range(10):
+            session = submitter._create_isolated_session()
+            sessions.append(set(session.cookies.keys()))
+
+        for i in range(1, len(sessions)):
+            assert not sessions[i] & sessions[i - 1]
+
+    def test_user_agent_rotation_over_time(self) -> None:
+        rotator = FingerprintRotator()
+        uas: set[str] = set()
+        for _ in range(50):
+            headers = rotator.rotate()
+            uas.add(headers["User-Agent"])
+        assert len(uas) > 1
+
+    def test_scheduler_memory_stable(self) -> None:
+        scheduler = ConcurrencyScheduler(max_workers=2, delay_min=0.0, delay_max=0.0)
+
+        def task(seed: int) -> bool:
+            return True
+
+        results = scheduler.run(task, count=20)
+        assert len(results) == 20
+        assert scheduler.get_success_rate() == 100.0
+
+    def test_start_time_delay_accuracy(self) -> None:
+        future = datetime.now() + timedelta(seconds=0.2)
+        scheduler = ConcurrencyScheduler(
+            max_workers=1, delay_min=0.0, delay_max=0.0, start_time=future
+        )
+
+        def task(seed: int) -> bool:
+            return True
+
+        start = time.time()
+        scheduler.run(task, count=1)
+        elapsed = time.time() - start
+        assert elapsed >= 0.15
+</file>
+
+<file path="tests/test_scheduler.py">
+# tests/test_scheduler.py
+from __future__ import annotations
+
+import time
+from datetime import datetime, timedelta
+
+from core.scheduler import ConcurrencyScheduler
+
+
+class TestConcurrencyScheduler:
+    def test_single_task_execution(self) -> None:
+        scheduler = ConcurrencyScheduler(max_workers=1, delay_min=0.0, delay_max=0.0)
+
+        def task(seed: int) -> bool:
+            return True
+
+        results = scheduler.run(task, count=1)
+        assert results == [True]
+        assert scheduler.get_success_rate() == 100.0
+
+    def test_multiple_tasks_parallel(self) -> None:
+        scheduler = ConcurrencyScheduler(max_workers=4, delay_min=0.0, delay_max=0.0)
+
+        def task(seed: int) -> bool:
+            return seed >= 0
+
+        results = scheduler.run(task, count=8)
+        assert len(results) == 8
+        assert all(results)
+
+    def test_jitter_delay_applied(self) -> None:
+        scheduler = ConcurrencyScheduler(max_workers=1, delay_min=0.1, delay_max=0.2)
+
+        def task(seed: int) -> bool:
+            return True
+
+        start = time.time()
+        scheduler.run(task, count=2)
+        elapsed = time.time() - start
+        assert elapsed >= 0.2
+
+    def test_start_time_blocking(self) -> None:
+        future = datetime.now() + timedelta(seconds=0.3)
+        scheduler = ConcurrencyScheduler(
+            max_workers=1, delay_min=0.0, delay_max=0.0, start_time=future
+        )
+
+        def task(seed: int) -> bool:
+            return True
+
+        start = time.time()
+        scheduler.run(task, count=1)
+        elapsed = time.time() - start
+        assert elapsed >= 0.25
+
+    def test_seed_uniqueness(self) -> None:
+        scheduler = ConcurrencyScheduler(max_workers=4, delay_min=0.0, delay_max=0.0)
+        seeds: list[int] = []
+
+        def task(seed: int) -> bool:
+            seeds.append(seed)
+            return True
+
+        scheduler.run(task, count=20)
+        assert len(seeds) == len(set(seeds))
+
+    def test_failure_handling(self) -> None:
+        scheduler = ConcurrencyScheduler(max_workers=1, delay_min=0.0, delay_max=0.0)
+
+        def task(seed: int) -> bool:
+            if seed == 1:
+                raise RuntimeError("boom")
+            return True
+
+        results = scheduler.run(task, count=3)
+        assert results == [True, False, True]
+
+    def test_success_rate_calculation(self) -> None:
+        scheduler = ConcurrencyScheduler(max_workers=1, delay_min=0.0, delay_max=0.0)
+
+        def task(seed: int) -> bool:
+            return seed % 2 == 0
+
+        scheduler.run(task, count=10)
+        assert scheduler.get_success_rate() == 50.0
+
+    def test_thread_safety_counter(self) -> None:
+        scheduler = ConcurrencyScheduler(max_workers=8, delay_min=0.0, delay_max=0.0)
+        counter = 0
+
+        def task(seed: int) -> bool:
+            nonlocal counter
+            counter += 1
+            return True
+
+        scheduler.run(task, count=50)
+        assert counter == 50
+</file>
+
+<file path="tests/test_strategies.py">
+# tests/test_strategies.py
+from __future__ import annotations
+
+from typing import Any
+
+import pytest
+
+from core.models import FormField, FormSchema, GridField, OptionWeight, ParsedForm, QuestionRule, RuleDistribution
+from strategies.ai_strategy import AIStrategy
+from strategies.base_strategy import BaseStrategy
+from strategies.classic_strategy import ClassicStrategy
+from strategies.faker_generator import FakerGenerator
+from strategies.probability_engine import (
+    ProbabilityEngineError,
+    distribute_fallback_weights,
+    normalize_weights,
+    weighted_choice,
+)
+from strategies.rule_resolver import HierarchicalRuleResolver
+
+
+_DUMMY_QUESTION = QuestionRule(question_id="dummy_q", question_type="text", options=[])
+
+
+class TestBaseStrategy:
+    def test_cannot_instantiate_directly(self) -> None:
+        with pytest.raises(TypeError):
+            BaseStrategy()
+
+    def test_subclass_must_override(self) -> None:
+        class IncompleteStrategy(BaseStrategy):
+            pass
+
+        with pytest.raises(TypeError):
+            IncompleteStrategy()
+
+
+class TestProbabilityEngine:
+    def test_normalize_weights_basic(self) -> None:
+        weights = [0.4, 0.3, 0.2, 0.1]
+        result = normalize_weights(weights)
+        assert abs(sum(result) - 1.0) < 1e-10
+        assert len(result) == 4
+
+    def test_normalize_weights_zero_sum_fallback(self) -> None:
+        weights = [0.0, 0.0, 0.0]
+        result = normalize_weights(weights)
+        assert abs(sum(result) - 1.0) < 1e-10
+        assert all(r == pytest.approx(1.0 / 3) for r in result)
+
+    def test_normalize_weights_empty_raises(self) -> None:
+        with pytest.raises(ProbabilityEngineError):
+            normalize_weights([])
+
+    def test_weighted_choice_deterministic(self) -> None:
+        options = ["A", "B", "C"]
+        weights = [0.0, 1.0, 0.0]
+        result = weighted_choice(options, weights, seed=42)
+        assert result == "B"
+
+    def test_weighted_choice_length_mismatch_raises(self) -> None:
+        with pytest.raises(ProbabilityEngineError):
+            weighted_choice(["A", "B"], [0.5])
+
+    def test_distribute_fallback_weights(self) -> None:
+        options = ["A", "B", "C", "D"]
+        primary = {"A": 0.5, "B": 0.3}
+        result = distribute_fallback_weights(options, primary)
+        assert abs(sum(result) - 1.0) < 1e-10
+        assert len(result) == 4
+        assert result[0] == 0.5
+        assert result[1] == 0.3
+        assert result[2] == pytest.approx(0.1)
+        assert result[3] == pytest.approx(0.1)
+
+    def test_distribute_fallback_no_primary(self) -> None:
+        options = ["A", "B"]
+        result = distribute_fallback_weights(options, {})
+        assert abs(sum(result) - 1.0) < 1e-10
+        assert result[0] == pytest.approx(0.5)
+        assert result[1] == pytest.approx(0.5)
+
+
+class TestHierarchicalRuleResolver:
+    def _make_rules(self, **kwargs: Any) -> RuleDistribution:
+        question = QuestionRule(
+            question_id="q1",
+            question_type="radio",
+            options=[
+                OptionWeight(option_text="Yes", weight=0.5),
+                OptionWeight(option_text="No", weight=0.5),
+            ],
+        )
+        return RuleDistribution(
+            form_schema=FormSchema(form_id="f1", title="Test", questions=[question]),
+            **kwargs,
+        )
+
+    def test_question_specific_priority(self) -> None:
+        rules = self._make_rules(distributions={"q1": [0.9, 0.1]})
+        resolver = HierarchicalRuleResolver(rules)
+        question = rules.form_schema.questions[0]
+
+        result = resolver.resolve_weights(question)
+        assert result == [0.9, 0.1]
+
+    def test_section_match_priority(self) -> None:
+        rules = self._make_rules(
+            section_rules={"Satisfaction.*": [0.7, 0.3]},
+        )
+        resolver = HierarchicalRuleResolver(rules)
+        question = rules.form_schema.questions[0]
+
+        result = resolver.resolve_weights(question, section_title="Customer Satisfaction")
+        assert result == [0.7, 0.3]
+
+    def test_global_default_priority(self) -> None:
+        rules = self._make_rules(global_default_weights=[0.6, 0.4])
+        resolver = HierarchicalRuleResolver(rules)
+        question = rules.form_schema.questions[0]
+
+        result = resolver.resolve_weights(question)
+        assert result == [0.6, 0.4]
+
+    def test_uniform_fallback(self) -> None:
+        rules = self._make_rules()
+        resolver = HierarchicalRuleResolver(rules)
+        question = rules.form_schema.questions[0]
+
+        result = resolver.resolve_weights(question)
+        assert result == [0.5, 0.5]
+
+    def test_section_regex_case_insensitive(self) -> None:
+        rules = self._make_rules(section_rules={"satisfaction": [0.8, 0.2]})
+        resolver = HierarchicalRuleResolver(rules)
+        question = rules.form_schema.questions[0]
+
+        result = resolver.resolve_weights(question, section_title="SATISFACTION")
+        assert result == [0.8, 0.2]
+
+    def test_question_specific_overrides_section(self) -> None:
+        rules = self._make_rules(
+            distributions={"q1": [0.9, 0.1]},
+            section_rules={".*": [0.1, 0.9]},
+        )
+        resolver = HierarchicalRuleResolver(rules)
+        question = rules.form_schema.questions[0]
+
+        result = resolver.resolve_weights(question, section_title="Any")
+        assert result == [0.9, 0.1]
+
+    def test_resolve_for_field_entry_id_priority(self) -> None:
+        rules = self._make_rules(distributions={"entry.999": [0.9, 0.1]})
+        resolver = HierarchicalRuleResolver(rules)
+        field = FormField(
+            entry_id="entry.999",
+            title="Anything",
+            field_type="RADIO",
+            options=["X", "Y"],
+        )
+        result = resolver.resolve_for_field(field)
+        assert result == [0.9, 0.1]
+
+    def test_resolve_for_field_section_match(self) -> None:
+        rules = self._make_rules(section_rules={".*Satisfaction.*": [0.8, 0.2]})
+        resolver = HierarchicalRuleResolver(rules)
+        field = FormField(
+            entry_id="entry.999",
+            title="Customer Satisfaction",
+            field_type="RADIO",
+            options=["X", "Y"],
+        )
+        result = resolver.resolve_for_field(field)
+        assert result == [0.8, 0.2]
+
+    def test_resolve_for_field_uniform_fallback(self) -> None:
+        rules = self._make_rules()
+        resolver = HierarchicalRuleResolver(rules)
+        field = FormField(
+            entry_id="entry.999",
+            title="Unknown",
+            field_type="RADIO",
+            options=["X", "Y"],
+        )
+        result = resolver.resolve_for_field(field)
+        assert result == [0.5, 0.5]
+
+
+class TestClassicStrategy:
+    def _make_parsed_form(self) -> ParsedForm:
+        return ParsedForm(
+            title="Test Form",
+            fields=[
+                FormField(
+                    entry_id="entry.1001",
+                    title="Pilihan Anda",
+                    field_type="RADIO",
+                    required=True,
+                    options=["A", "B", "C"],
+                ),
+                FormField(
+                    entry_id="entry.1002",
+                    title="Nama Lengkap",
+                    field_type="TEXT",
+                    required=True,
+                    options=[],
+                ),
+                FormField(
+                    entry_id="entry.1003",
+                    title="Bahasa",
+                    field_type="CHECKBOX",
+                    required=False,
+                    options=["Python", "Go"],
+                ),
+            ],
+        )
+
+    def test_generate_payload_structure(self) -> None:
+        parsed = self._make_parsed_form()
+        rules = RuleDistribution(
+            form_schema=FormSchema(form_id="f1", title="Test", questions=[_DUMMY_QUESTION]),
+            global_seed=42,
+        )
+        strategy = ClassicStrategy()
+
+        payload = strategy.generate_payload(parsed, rules)
+
+        assert isinstance(payload, dict)
+        assert "entry.1001" in payload
+        assert "entry.1002" in payload
+        assert "entry.1003" in payload
+        assert payload["entry.1001"] in {"A", "B", "C"}
+        assert isinstance(payload["entry.1002"], str)
+        assert len(payload["entry.1002"]) > 0
+        assert isinstance(payload["entry.1003"], list)
+
+    def test_generate_payload_deterministic_with_seed(self) -> None:
+        parsed = self._make_parsed_form()
+        rules = RuleDistribution(
+            form_schema=FormSchema(form_id="f1", title="Test", questions=[_DUMMY_QUESTION]),
+            global_seed=42,
+        )
+        strategy = ClassicStrategy()
+
+        payload1 = strategy.generate_payload(parsed, rules)
+        payload2 = strategy.generate_payload(parsed, rules)
+
+        assert payload1 == payload2
+
+    def test_generate_payload_with_grid(self) -> None:
+        parsed = ParsedForm(
+            title="Test",
+            fields=[
+                GridField(
+                    entry_id="entry.2001",
+                    title="Matrix Row 1",
+                    field_type="GRID",
+                    required=True,
+                    options=["Col A", "Col B"],
+                    rows=["Row 1"],
+                    columns=["Col A", "Col B"],
+                ),
+            ],
+        )
+        rules = RuleDistribution(
+            form_schema=FormSchema(form_id="f1", title="Test", questions=[_DUMMY_QUESTION]),
+            global_seed=42,
+        )
+        strategy = ClassicStrategy()
+
+        payload = strategy.generate_payload(parsed, rules)
+        assert payload["entry.2001"] in {"Col A", "Col B"}
+
+    def test_generate_payload_with_text_field(self) -> None:
+        parsed = ParsedForm(
+            title="Test",
+            fields=[
+                FormField(
+                    entry_id="entry.3001",
+                    title="Email Address",
+                    field_type="TEXT",
+                    required=True,
+                    options=[],
+                ),
+            ],
+        )
+        rules = RuleDistribution(
+            form_schema=FormSchema(form_id="f1", title="Test", questions=[_DUMMY_QUESTION]),
+            global_seed=42,
+        )
+        strategy = ClassicStrategy()
+
+        payload = strategy.generate_payload(parsed, rules)
+        assert "@" in payload["entry.3001"]
+
+    def test_generate_payload_checkbox_returns_list(self) -> None:
+        parsed = ParsedForm(
+            title="Test",
+            fields=[
+                FormField(
+                    entry_id="entry.4001",
+                    title="Pilihan",
+                    field_type="CHECKBOX",
+                    required=True,
+                    options=["X", "Y", "Z"],
+                ),
+            ],
+        )
+        rules = RuleDistribution(
+            form_schema=FormSchema(form_id="f1", title="Test", questions=[_DUMMY_QUESTION]),
+            global_seed=42,
+        )
+        strategy = ClassicStrategy()
+
+        payload = strategy.generate_payload(parsed, rules)
+        assert isinstance(payload["entry.4001"], list)
+        assert len(payload["entry.4001"]) == 1
+        assert payload["entry.4001"][0] in {"X", "Y", "Z"}
+
+
+class TestAIStrategy:
+    def test_raises_not_implemented(self) -> None:
+        parsed = ParsedForm(
+            title="Test",
+            fields=[FormField(entry_id="entry.1", title="Q1", field_type="TEXT")],
+        )
+        rules = RuleDistribution(
+            form_schema=FormSchema(form_id="f1", title="Test", questions=[_DUMMY_QUESTION])
+        )
+        strategy = AIStrategy()
+
+        with pytest.raises(NotImplementedError):
+            strategy.generate_payload(parsed, rules)
+</file>
+
+<file path="tests/test_token_extractor.py">
+# tests/test_token_extractor.py
+from __future__ import annotations
+
+from adapters.token_extractor import extract_hidden_tokens
+
+
+class TestTokenExtractor:
+    def test_extract_all_tokens(self) -> None:
+        html = """
+        <form>
+            <input type="hidden" name="fbzx" value="abc123">
+            <input type="hidden" name="pageHistory" value="0,1">
+            <input type="hidden" name="draftResponse" value="[]">
+        </form>
+        """
+        tokens = extract_hidden_tokens(html)
+        assert tokens["fbzx"] == "abc123"
+        assert tokens["pageHistory"] == "0,1"
+        assert tokens["draftResponse"] == "[]"
+
+    def test_extract_missing_tokens(self) -> None:
+        html = "<form></form>"
+        tokens = extract_hidden_tokens(html)
+        assert tokens == {}
+
+    def test_extract_partial_tokens(self) -> None:
+        html = '<input type="hidden" name="fbzx" value="tok">'
+        tokens = extract_hidden_tokens(html)
+        assert tokens == {"fbzx": "tok"}
+
+    def test_ignores_non_hidden_inputs(self) -> None:
+        html = '<input type="text" name="fbzx" value="nope">'
+        tokens = extract_hidden_tokens(html)
+        assert "fbzx" not in tokens
+</file>
+
+<file path="tests/test_utils.py">
+# tests/test_utils.py
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from unittest.mock import MagicMock, patch
+
+from utils.json_schema_dump import dump_schema
+from utils.payload_dry_run import dry_run
+from utils.proxy_checker import check_proxy, load_proxy_list
+
+
+class TestPayloadDryRun:
+    @patch("utils.payload_dry_run.GFormNetworkFetcher")
+    @patch("utils.payload_dry_run.extract_fb_public_load_data")
+    @patch("utils.payload_dry_run.sanitize_fb_data")
+    @patch("utils.payload_dry_run.map_raw_to_parsed_form")
+    @patch("utils.payload_dry_run.load_all_configs")
+    def test_dry_run_outputs_json(
+        self, mock_load, mock_map, mock_sanitize, mock_extract, mock_fetcher, capsys
+    ) -> None:
+        mock_fetcher_instance = MagicMock()
+        mock_fetcher_instance.fetch.return_value = "<html>test</html>"
+        mock_fetcher.return_value = mock_fetcher_instance
+
+        mock_extract.return_value = "var FB_PUBLIC_LOAD_DATA_ = []"
+        mock_sanitize.return_value = []
+        from core.models import FormField, FormSchema, ParsedForm, QuestionRule, RuleDistribution
+        mock_map.return_value = ParsedForm(
+            title="Test Form",
+            fields=[FormField(entry_id="entry.1", title="Q1", field_type="TEXT")],
+        )
+        mock_load.return_value = (
+            MagicMock(),
+            RuleDistribution(
+                form_schema=FormSchema(form_id="f1", title="Test", questions=[QuestionRule(question_id="q1", question_type="text")]),
+                global_seed=42,
+            ),
+            MagicMock(),
+        )
+
+        dry_run("https://example.com/form", count=2)
+        captured = capsys.readouterr()
+        assert "Test Form" in captured.out
+        assert "entry.1" in captured.out
+
+
+class TestProxyChecker:
+    def test_load_proxy_list(self, tmp_path: Path) -> None:
+        proxy_file = tmp_path / "proxies.txt"
+        proxy_file.write_text("http://proxy1:8080\n\nsocks5://proxy2:1080\n", encoding="utf-8")
+        result = load_proxy_list(str(proxy_file))
+        assert result == ["http://proxy1:8080", "socks5://proxy2:1080"]
+
+    @patch("utils.proxy_checker.requests.get")
+    def test_check_proxy_alive(self, mock_get) -> None:
+        mock_resp = MagicMock()
+        mock_resp.status_code = 200
+        mock_get.return_value = mock_resp
+
+        result = check_proxy("http://proxy1:8080")
+        assert result["status"] == "alive"
+        assert result["http_code"] == 200
+        assert result["latency_ms"] is not None
+
+    @patch("utils.proxy_checker.requests.get")
+    def test_check_proxy_dead(self, mock_get) -> None:
+        from requests import RequestException
+        mock_get.side_effect = RequestException("timeout")
+
+        result = check_proxy("http://dead:8080")
+        assert result["status"] == "dead"
+        assert result["error"] is not None
+
+
+class TestJsonSchemaDump:
+    @patch("utils.json_schema_dump.GFormNetworkFetcher")
+    @patch("utils.json_schema_dump.extract_fb_public_load_data")
+    @patch("utils.json_schema_dump.sanitize_fb_data")
+    def test_dump_schema_creates_file(
+        self, mock_sanitize, mock_extract, mock_fetcher, tmp_path: Path
+    ) -> None:
+        mock_fetcher_instance = MagicMock()
+        mock_fetcher_instance.fetch.return_value = "<html>test</html>"
+        mock_fetcher.return_value = mock_fetcher_instance
+
+        mock_extract.return_value = "var FB_PUBLIC_LOAD_DATA_ = {}"
+        mock_sanitize.return_value = {"key": "value", "nested": [1, 2, 3]}
+
+        out_file = tmp_path / "test_schema.json"
+        dump_schema("https://example.com/form", str(out_file))
+
+        assert out_file.exists()
+        data = json.loads(out_file.read_text(encoding="utf-8"))
+        assert data["key"] == "value"
+        assert data["nested"] == [1, 2, 3]
+</file>
+
+<file path="utils/__init__.py">
+
+</file>
+
+<file path="utils/json_schema_dump.py">
+# utils/json_schema_dump.py
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+from adapters.gform_parser import extract_fb_public_load_data, sanitize_fb_data
+from adapters.network_fetcher import GFormNetworkFetcher
+
+
+def dump_schema(url: str, output_path: str | None = None) -> None:
+    """Fetch Google Form and dump raw JSON schema to file.
+
+    Args:
+        url: Target Google Form URL.
+        output_path: Optional output file path (default: schema.json).
+
+    Fungsi:
+        Mengubah HTML Google Form menjadi file `schema.json` yang rapi. Ini berguna ketika Anda menghadapi form "Mutan" (Level 3) dan bingung bagaimana Google menyusun _Grid Matrix_-nya. Anda bisa membaca JSON mentahnya secara langsung.
+    """
+    fetcher = GFormNetworkFetcher()
+    html = fetcher.fetch(url)
+    raw_js = extract_fb_public_load_data(html)
+    raw_data = sanitize_fb_data(raw_js)
+
+    out = Path(output_path or "schema.json")
+    with out.open("w", encoding="utf-8") as f:
+        json.dump(raw_data, f, indent=2, ensure_ascii=False)
+
+    print(f"Schema dumped to {out.resolve()}")
+    print(f"Top-level keys: {list(raw_data.keys()) if isinstance(raw_data, dict) else 'list'}")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("Usage: uv run utils/json_schema_dump.py <form_url> [output.json]")
+        sys.exit(1)
+
+    target_url = sys.argv[1]
+    out_file = sys.argv[2] if len(sys.argv) > 2 else None
+    dump_schema(target_url, out_file)
+</file>
+
+<file path="utils/payload_dry_run.py">
+# utils/payload_dry_run.py
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+from adapters.config_loader import load_all_configs
+from adapters.gform_parser import extract_fb_public_load_data, map_raw_to_parsed_form, sanitize_fb_data
+from adapters.network_fetcher import GFormNetworkFetcher
+from core.models import ParsedForm, RuleDistribution
+from strategies.classic_strategy import ClassicStrategy
+
+
+def dry_run(url: str, count: int = 10) -> None:
+    """Generate payload samples without submitting to server.
+
+    Args:
+        url: Target Google Form URL.
+        count: Number of sample payloads to generate.
+
+    Fungsi:
+        Menguji distribusi Faker dan probabilitas YAML Anda **tanpa** mengirimkannya ke server Google. Skrip ini akan mencetak _output_ JSON di terminal sebanyak 10 kali (misalnya), agar Anda bisa memverifikasi secara visual apakah nama, email, dan pilihan _radio button_ yang dihasilkan sudah masuk akal sebelum peluncuran sesungguhnya.
+    """
+    fetcher = GFormNetworkFetcher()
+    html = fetcher.fetch(url)
+    raw_js = extract_fb_public_load_data(html)
+    raw_data = sanitize_fb_data(raw_js)
+    parsed_form = map_raw_to_parsed_form(raw_data)
+
+    _, rules, _ = load_all_configs()
+
+    strategy = ClassicStrategy()
+
+    print(f"Form: {parsed_form.title}")
+    print(f"Fields: {len(parsed_form.fields)}")
+    print("-" * 60)
+
+    for i in range(count):
+        payload = strategy.generate_payload(parsed_form, rules)
+        print(f"\n--- Sample {i + 1}/{count} ---")
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("Usage: uv run utils/payload_dry_run.py <form_url> [count]")
+        sys.exit(1)
+
+    target_url = sys.argv[1]
+    n = int(sys.argv[2]) if len(sys.argv) > 2 else 10
+    dry_run(target_url, n)
+</file>
+
+<file path="utils/proxy_checker.py">
+# utils/proxy_checker.py
+from __future__ import annotations
+
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+from typing import Any
+
+import requests
+
+"""Fungsi:
+    Karena Anda merencanakan eksekusi masif (Soak/Spike Test), IP asli Anda bisa saja di-_banned_ sementara oleh Google. Utilitas ini akan mengambil daftar HTTP Proxy dari file `.txt`, mencoba mem- _ping_ server Google melaluinya, dan mencetak proksi mana yang masih "hidup" dan cepat untuk digunakan oleh `FormSubmitter` nantinya.
+"""
+
+def check_proxy(proxy_url: str, timeout: int = 10) -> dict[str, Any]:
+    """Test proxy connectivity and latency against Google.
+
+    Args:
+        proxy_url: Proxy URL (http://host:port or socks5://host:port).
+        timeout: Request timeout in seconds.
+
+    Returns:
+        Dict with status, latency_ms, and error message.
+    """
+    start = time.time()
+    try:
+        proxies = {"http": proxy_url, "https": proxy_url}
+        response = requests.get(
+            "https://docs.google.com/forms",
+            proxies=proxies,
+            timeout=timeout,
+            allow_redirects=True,
+        )
+        latency = (time.time() - start) * 1000
+        return {
+            "proxy": proxy_url,
+            "status": "alive",
+            "latency_ms": round(latency, 2),
+            "http_code": response.status_code,
+            "error": None,
+        }
+    except requests.RequestException as exc:
+        return {
+            "proxy": proxy_url,
+            "status": "dead",
+            "latency_ms": None,
+            "http_code": None,
+            "error": str(exc),
+        }
+
+
+def load_proxy_list(path: str) -> list[str]:
+    """Read proxy URLs from text file, one per line."""
+    content = Path(path).read_text(encoding="utf-8")
+    return [line.strip() for line in content.splitlines() if line.strip()]
+
+
+def check_all_proxies(proxy_path: str, max_workers: int = 10) -> None:
+    """Check all proxies from file and print results.
+
+    Args:
+        proxy_path: Path to proxy list file.
+        max_workers: Number of concurrent checks.
+    """
+    proxies = load_proxy_list(proxy_path)
+    alive: list[dict[str, Any]] = []
+    dead: list[dict[str, Any]] = []
+
+    print(f"Checking {len(proxies)} proxies with {max_workers} workers...\n")
+
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        futures = {executor.submit(check_proxy, p): p for p in proxies}
+        for future in as_completed(futures):
+            result = future.result()
+            if result["status"] == "alive":
+                alive.append(result)
+            else:
+                dead.append(result)
+
+    alive.sort(key=lambda x: x["latency_ms"])
+
+    print(f"\n=== ALIVE ({len(alive)}/{len(proxies)}) ===")
+    for p in alive:
+        print(f"  {p['proxy']} | {p['latency_ms']}ms | HTTP {p['http_code']}")
+
+    print(f"\n=== DEAD ({len(dead)}/{len(proxies)}) ===")
+    for p in dead:
+        print(f"  {p['proxy']} | {p['error']}")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("Usage: uv run utils/proxy_checker.py <proxy_list.txt> [max_workers]")
+        sys.exit(1)
+
+    proxy_file = sys.argv[1]
+    workers = int(sys.argv[2]) if len(sys.argv) > 2 else 10
+    check_all_proxies(proxy_file, workers)
+</file>
+
+<file path=".gitignore">
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+</file>
+
+<file path=".python-version">
+3.12
+</file>
+
+<file path="debug_mutant.json">
+[
+  null,
+  [
+    "Formulir ini di-generate otomatis untuk stress-testing parser bot submitter. Mengandung semua tipe input, multi-page, dan opsi Other.",
+    [
+      [
+        892719687,
+        "Nama Lengkap (Wajib)",
+        null,
+        0,
+        [
+          [
+            1338648438,
+            null,
+            1
+          ]
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          null,
+          "Nama Lengkap (Wajib)"
+        ]
+      ],
+      [
+        69284928,
+        "Email (Validasi Regex)",
+        null,
+        0,
+        [
+          [
+            2040533097,
+            null,
+            0,
+            null,
+            [
+              [
+                2,
+                102
+              ]
+            ]
+          ]
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          null,
+          "Email (Validasi Regex)"
+        ]
+      ],
+      [
+        1316658527,
+        "Ceritakan pengalaman Anda (Esai panjang)",
+        null,
+        1,
+        [
+          [
+            1211407278
+          ]
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          null,
+          "Ceritakan pengalaman Anda (Esai panjang)"
+        ]
+      ],
+      [
+        555974740,
+        "Bagian 2: Pilihan Kompleks",
+        "Menguji parsing multi-page dan tipe array bersarang.",
+        8,
+        null,
+        -2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          null,
+          "Bagian 2: Pilihan Kompleks"
+        ],
+        [
+          null,
+          "Menguji parsing multi-page dan tipe array bersarang."
+        ]
+      ],
+      [
+        1330274976,
+        "Mode Bekerja Pilihan",
+        null,
+        2,
+        [
+          [
+            1416696880,
+            [
+              [
+                "Full Work From Office"
+              ],
+              [
+                "Hybrid"
+              ],
+              [
+                "Full Remote"
+              ],
+              [
+                null,
+                null,
+                null,
+                null,
+                1
+              ]
+            ],
+            1
+          ]
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          null,
+          "Mode Bekerja Pilihan"
+        ]
+      ],
+      [
+        458684558,
+        "Bahasa Pemrograman yang Dikuasai",
+        null,
+        4,
+        [
+          [
+            2015675877,
+            [
+              [
+                "Python"
+              ],
+              [
+                "JavaScript"
+              ],
+              [
+                "Rust"
+              ],
+              [
+                "Go"
+              ]
+            ],
+            1
+          ]
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          null,
+          "Bahasa Pemrograman yang Dikuasai"
+        ]
+      ],
+      [
+        1002560265,
+        "Pilih Departemen",
+        null,
+        3,
+        [
+          [
+            464736779,
+            [
+              [
+                "HRD"
+              ],
+              [
+                "Engineering"
+              ],
+              [
+                "Marketing"
+              ],
+              [
+                "Finance"
+              ]
+            ]
+          ]
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          null,
+          "Pilih Departemen"
+        ]
+      ],
+      [
+        1406077136,
+        "Bagian 3: Matrix & Grid",
+        "Tipe data grid adalah yang paling sulit di-parsing menjadi Pydantic model.",
+        8,
+        null,
+        -2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          null,
+          "Bagian 3: Matrix &amp; Grid"
+        ],
+        [
+          null,
+          "Tipe data grid adalah yang paling sulit di-parsing menjadi Pydantic model."
+        ]
+      ],
+      [
+        157514735,
+        "Seberapa puas Anda dengan arsitektur bot ini?",
+        null,
+        5,
+        [
+          [
+            1022063776,
+            [
+              [
+                "1"
+              ],
+              [
+                "2"
+              ],
+              [
+                "3"
+              ],
+              [
+                "4"
+              ],
+              [
+                "5"
+              ],
+              [
+                "6"
+              ],
+              [
+                "7"
+              ],
+              [
+                "8"
+              ],
+              [
+                "9"
+              ],
+              [
+                "10"
+              ]
+            ],
+            null,
+            [
+              "Sangat Buruk",
+              "Sangat Sempurna"
+            ]
+          ]
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          null,
+          "Seberapa puas Anda dengan arsitektur bot ini?"
+        ]
+      ],
+      [
+        285464539,
+        "Matrix Penilaian Karyawan (Radio Grid)",
+        null,
+        7,
+        [
+          [
+            1755538476,
+            [
+              [
+                "1 - Kurang"
+              ],
+              [
+                "2 - Cukup"
+              ],
+              [
+                "3 - Baik"
+              ],
+              [
+                "4 - Sangat Baik"
+              ]
+            ],
+            1,
+            [
+              "Kedisiplinan"
+            ],
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              0
+            ]
+          ],
+          [
+            842168166,
+            [
+              [
+                "1 - Kurang"
+              ],
+              [
+                "2 - Cukup"
+              ],
+              [
+                "3 - Baik"
+              ],
+              [
+                "4 - Sangat Baik"
+              ]
+            ],
+            1,
+            [
+              "Kreativitas"
+            ],
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              0
+            ]
+          ],
+          [
+            1971824988,
+            [
+              [
+                "1 - Kurang"
+              ],
+              [
+                "2 - Cukup"
+              ],
+              [
+                "3 - Baik"
+              ],
+              [
+                "4 - Sangat Baik"
+              ]
+            ],
+            1,
+            [
+              "Kerja Sama"
+            ],
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              0
+            ]
+          ]
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          null,
+          "Matrix Penilaian Karyawan (Radio Grid)"
+        ]
+      ],
+      [
+        821277549,
+        "Ketersediaan Waktu (Checkbox Grid)",
+        null,
+        7,
+        [
+          [
+            1473188621,
+            [
+              [
+                "Pagi"
+              ],
+              [
+                "Siang"
+              ],
+              [
+                "Malam"
+              ]
+            ],
+            0,
+            [
+              "Senin"
+            ],
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              1
+            ]
+          ],
+          [
+            1815091067,
+            [
+              [
+                "Pagi"
+              ],
+              [
+                "Siang"
+              ],
+              [
+                "Malam"
+              ]
+            ],
+            0,
+            [
+              "Rabu"
+            ],
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              1
+            ]
+          ],
+          [
+            738802662,
+            [
+              [
+                "Pagi"
+              ],
+              [
+                "Siang"
+              ],
+              [
+                "Malam"
+              ]
+            ],
+            0,
+            [
+              "Jumat"
+            ],
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              1
+            ]
+          ]
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          null,
+          "Ketersediaan Waktu (Checkbox Grid)"
+        ]
+      ],
+      [
+        69043010,
+        "Bagian 4: Date & Time",
+        null,
+        8,
+        null,
+        -2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          null,
+          "Bagian 4: Date &amp; Time"
+        ]
+      ],
+      [
+        1484802490,
+        "Tanggal Mulai Proyek",
+        null,
+        9,
+        [
+          [
+            456321915,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            []
+          ]
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          null,
+          "Tanggal Mulai Proyek"
+        ]
+      ],
+      [
+        1384307856,
+        "Jam Standup Meeting",
+        null,
+        10,
+        [
+          [
+            84274329,
+            null,
+            null,
+            null,
+            null,
+            null,
+            []
+          ]
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          null,
+          "Jam Standup Meeting"
+        ]
+      ]
+    ],
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    73,
+    [
+      1,
+      null,
+      null,
+      2,
+      null,
+      null,
+      1
+    ],
+    null,
+    null,
+    null,
+    null,
+    [
+      2
+    ],
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    [
+      null,
+      "Formulir ini di-generate otomatis untuk stress-testing parser bot submitter. Mengandung semua tipe input, multi-page, dan opsi Other."
+    ]
+  ],
+  "/forms",
+  "Bot_Submitter_Extreme_Test",
+  null,
+  null,
+  null,
+  "",
+  null,
+  0,
+  0,
+  null,
+  "",
+  0,
+  "e/1FAIpQLSe-W5sutGmBDVIkYR8a0WkBk8whZSGcOhNAqatjrL0lRCi6tg",
+  0,
+  "[]",
+  0,
+  0,
+  1
+]
+</file>
+
+<file path="README.md">
+
+</file>
+
+<file path="adapters/gform_parser.py">
+# adapters/gform_parser.py
+from __future__ import annotations
+
+import json
+import logging
+from pathlib import Path
+from typing import Any
+
+from bs4 import BeautifulSoup
+
+from core.models import (
+    FormField,
+    GFormMappingError,
+    GFormParseError,
+    GridField,
+    ParsedForm,
+)
+
+_FB_DATA_MARKER = "var FB_PUBLIC_LOAD_DATA_ = "
+logger = logging.getLogger(__name__)
+
+
+def extract_fb_public_load_data(html: str) -> str:
+    soup = BeautifulSoup(html, "html.parser")
+    for script in soup.find_all("script"):
+        if script.string and _FB_DATA_MARKER in script.string:
+            return script.string.strip()
+    raise GFormParseError("FB_PUBLIC_LOAD_DATA_ declaration not found in HTML")
+
+
+def sanitize_fb_data(raw_js: str) -> Any:
+    idx = raw_js.find(_FB_DATA_MARKER)
+    if idx == -1:
+        raise GFormParseError("Cannot locate JSON payload inside script")
+
+    payload = raw_js[idx + len(_FB_DATA_MARKER) :].strip()
+    if payload.endswith("</script>"):
+        payload = payload[:-9].strip()
+    if payload.endswith(";"):
+        payload = payload[:-1].strip()
+
+    try:
+        return json.loads(payload)
+    except json.JSONDecodeError as exc:
+        raise GFormParseError(f"Invalid JSON after sanitization: {exc}") from exc
+
+
+def dump_raw_structure(raw_data: Any, path: Path = Path("debug_mutant.json")) -> None:
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(raw_data, f, indent=2, ensure_ascii=False)
+
+
+def _extract_entry_id_and_required(item: list[Any]) -> tuple[str | None, bool]:
+    if len(item) <= 4:
+        return None, False
+
+    meta = item[4]
+    if not isinstance(meta, list) or len(meta) == 0:
+        return None, False
+
+    first_meta = meta[0]
+    if not isinstance(first_meta, list) or len(first_meta) == 0:
+        return None, False
+
+    entry_id_raw = first_meta[0]
+    if not isinstance(entry_id_raw, (int, float)):
+        return None, False
+
+    entry_id = f"entry.{int(entry_id_raw)}"
+
+    required = False
+    if len(first_meta) > 2 and first_meta[2] == 1:
+        required = True
+
+    return entry_id, required
+
+
+def _extract_options(item: list[Any]) -> list[str]:
+    """Extract option texts from item[4][0][1] for choice fields."""
+    options: list[str] = []
+    if len(item) <= 4:
+        return options
+
+    meta = item[4]
+    if not isinstance(meta, list) or len(meta) == 0:
+        return options
+
+    first_meta = meta[0]
+    if not isinstance(first_meta, list) or len(first_meta) <= 1:
+        return options
+
+    options_raw = first_meta[1]
+    if options_raw is None:
+        return options
+    if not isinstance(options_raw, list):
+        return options
+
+    for opt in options_raw:
+        if isinstance(opt, list) and len(opt) > 0 and isinstance(opt[0], str):
+            text = opt[0].strip()
+            if text and text != "Other":
+                options.append(text)
+        elif isinstance(opt, str):
+            text = opt.strip()
+            if text and text != "Other":
+                options.append(text)
+
+    return list(dict.fromkeys(options))
+
+
+def _extract_grid_rows(item: list[Any]) -> list[FormField]:
+    fields: list[FormField] = []
+    if len(item) <= 4:
+        return fields
+
+    meta = item[4]
+    if not isinstance(meta, list):
+        return fields
+
+    title = str(item[1]) if item[1] is not None else "Untitled Grid"
+
+    for row_data in meta:
+        if not isinstance(row_data, list) or len(row_data) == 0:
+            continue
+
+        try:
+            row_title = ""
+            row_entry_id: str | None = None
+            columns: list[str] = []
+
+            if isinstance(row_data[0], str):
+                row_title = row_data[0]
+
+            for cell in row_data[1:]:
+                if isinstance(cell, (int, float)) and row_entry_id is None:
+                    row_entry_id = f"entry.{int(cell)}"
+                elif isinstance(cell, list):
+                    for col in cell:
+                        if isinstance(col, list) and len(col) > 0 and isinstance(col[0], str):
+                            text = col[0].strip()
+                            if text:
+                                columns.append(text)
+                        elif isinstance(col, str):
+                            text = col.strip()
+                            if text:
+                                columns.append(col)
+
+            if row_entry_id is None or row_entry_id in {"entry.0", "entry.1"}:
+                continue
+
+            fields.append(
+                GridField(
+                    entry_id=row_entry_id,
+                    title=f"{title} — {row_title}" if row_title else title,
+                    field_type="GRID",
+                    required=True,
+                    options=columns,
+                    rows=[row_title] if row_title else [],
+                    columns=list(dict.fromkeys(columns)),
+                )
+            )
+        except Exception as exc:
+            logger.warning(f"Grid row parse failed: {exc}")
+            continue
+
+    return fields
+
+
+def _parse_single_question(item: Any) -> FormField | list[FormField] | None:
+    if not isinstance(item, list) or len(item) < 5:
+        return None
+
+    try:
+        question_type = item[3]
+        if not isinstance(question_type, int):
+            return None
+
+        title = str(item[1]) if item[1] is not None else "Untitled"
+
+        match question_type:
+            case 8 | 11:
+                return None
+
+            case 0 | 1 | 2:
+                entry_id, required = _extract_entry_id_and_required(item)
+                if entry_id is None or entry_id in {"entry.0", "entry.1"}:
+                    return None
+                return FormField(
+                    entry_id=entry_id,
+                    title=title,
+                    field_type="TEXT",
+                    required=required,
+                    options=[],
+                )
+
+            case 3:
+                entry_id, required = _extract_entry_id_and_required(item)
+                if entry_id is None or entry_id in {"entry.0", "entry.1"}:
+                    return None
+                return FormField(
+                    entry_id=entry_id,
+                    title=title,
+                    field_type="RADIO",
+                    required=required,
+                    options=_extract_options(item),
+                )
+
+            case 4:
+                entry_id, required = _extract_entry_id_and_required(item)
+                if entry_id is None or entry_id in {"entry.0", "entry.1"}:
+                    return None
+                return FormField(
+                    entry_id=entry_id,
+                    title=title,
+                    field_type="CHECKBOX",
+                    required=required,
+                    options=_extract_options(item),
+                )
+
+            case 5:
+                entry_id, required = _extract_entry_id_and_required(item)
+                if entry_id is None or entry_id in {"entry.0", "entry.1"}:
+                    return None
+                return FormField(
+                    entry_id=entry_id,
+                    title=title,
+                    field_type="DROPDOWN",
+                    required=required,
+                    options=_extract_options(item),
+                )
+
+            case 6:
+                entry_id, required = _extract_entry_id_and_required(item)
+                if entry_id is None or entry_id in {"entry.0", "entry.1"}:
+                    return None
+                return FormField(
+                    entry_id=entry_id,
+                    title=title,
+                    field_type="FILE_UPLOAD",
+                    required=required,
+                    options=[],
+                )
+
+            case 7 | 9:
+                return _extract_grid_rows(item)
+
+            case 10:
+                entry_id, required = _extract_entry_id_and_required(item)
+                if entry_id is None or entry_id in {"entry.0", "entry.1"}:
+                    return None
+                return FormField(
+                    entry_id=entry_id,
+                    title=title,
+                    field_type="DATE",
+                    required=required,
+                    options=[],
+                )
+
+            case _:
+                entry_id, required = _extract_entry_id_and_required(item)
+                if entry_id is None or entry_id in {"entry.0", "entry.1"}:
+                    return None
+                return FormField(
+                    entry_id=entry_id,
+                    title=title,
+                    field_type="UNKNOWN",
+                    required=required,
+                    options=_extract_options(item),
+                )
+
+    except Exception as exc:
+        logger.warning(f"Question parse failed: {exc}")
+        return None
+
+
+def _extract_questions(raw_data: Any) -> list[FormField]:
+    if not isinstance(raw_data, list):
+        raise GFormMappingError("Top-level data is not a list")
+
+    try:
+        questions_array = raw_data[1][1]
+    except (IndexError, TypeError):
+        raise GFormMappingError("Cannot locate questions array at data[1][1]")
+
+    if not isinstance(questions_array, list):
+        raise GFormMappingError("Questions array is not a list")
+
+    fields: list[FormField] = []
+
+    for idx, item in enumerate(questions_array):
+        try:
+            result = _parse_single_question(item)
+            if result is None:
+                continue
+            if isinstance(result, list):
+                fields.extend(result)
+            else:
+                fields.append(result)
+        except Exception as exc:
+            logger.warning(f"Skipping element {idx}: {exc}")
+            continue
+
+    if not fields:
+        raise GFormMappingError("No valid fields could be extracted from form data")
+
+    return fields
+
+
+def _extract_title(raw_data: Any) -> str:
+    try:
+        title = raw_data[1][0]
+        if isinstance(title, str):
+            return title
+    except (IndexError, TypeError):
+        pass
+    raise GFormMappingError("Cannot extract form title")
+
+
+def map_raw_to_parsed_form(raw_data: Any) -> ParsedForm:
+    title = _extract_title(raw_data)
+    fields = _extract_questions(raw_data)
+    return ParsedForm(title=title, fields=fields)
+</file>
+
+<file path="adapters/network_fetcher.py">
+# adapters/network_fetcher.py
+from __future__ import annotations
+
+import time
+
+import requests
+
+from adapters.fingerprint import FingerprintRotator
+from core.models import GFormFetchError
+
+
+class GFormNetworkFetcher:
+    """HTTP client for fetching Google Form public HTML."""
+
+    _DEFAULT_HEADERS: dict[str, str] = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/120.0.0.0 Safari/537.36"
+        ),
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.5",
+        "Accept-Encoding": "gzip, deflate, br",
+        "DNT": "1",
+        "Connection": "keep-alive",
+    }
+
+    def __init__(self, session: requests.Session | None = None) -> None:
+        self._session = session or requests.Session()
+        if not hasattr(self._session, "headers"):
+            self._session.headers = {}  # type: ignore[attr-defined]
+        self._session.headers.update(self._DEFAULT_HEADERS)
+
+    def fetch(self, url: str, timeout: int = 30, max_retries: int = 3) -> str:
+        """Perform HTTP GET with retries.
+
+        Args:
+            url: Public Google Form URL.
+            timeout: Request timeout in seconds.
+            max_retries: Number of retry attempts on failure.
+
+        Returns:
+            Raw HTML response body.
+
+        Raises:
+            GFormFetchError: On persistent network failure or non-200 status.
+        """
+        last_exception: Exception | None = None
+
+        for attempt in range(max_retries + 1):
+            try:
+                response = self._session.get(url, timeout=timeout, allow_redirects=True)
+                response.raise_for_status()
+                return response.text
+            except requests.HTTPError as exc:
+                if exc.response is not None and exc.response.status_code in (404, 410):
+                    raise GFormFetchError(
+                        f"Form unavailable (HTTP {exc.response.status_code})"
+                    ) from exc
+                last_exception = exc
+            except requests.RequestException as exc:
+                last_exception = exc
+
+            if attempt < max_retries:
+                time.sleep(2 ** attempt)
+
+        raise GFormFetchError(
+            f"Failed after {max_retries} retries: {last_exception}"
+        ) from last_exception
+</file>
+
+<file path="adapters/token_extractor.py">
+# adapters/token_extractor.py
+from __future__ import annotations
+
+from bs4 import BeautifulSoup
+
+
+def extract_hidden_tokens(html: str) -> dict[str, str]:
+    """Extract hidden session tokens from Google Form HTML.
+
+    Args:
+        html: Raw HTML from form view page.
+
+    Returns:
+        Dictionary of token names to values (fbzx, pageHistory, draftResponse).
+    """
+    soup = BeautifulSoup(html, "html.parser")
+    tokens: dict[str, str] = {}
+
+    for name in ("fbzx", "pageHistory", "draftResponse"):
+        tag = soup.find("input", attrs={"name": name, "type": "hidden"})
+        if tag and tag.get("value"):
+            tokens[name] = str(tag["value"])
+
+    return tokens
+</file>
+
+<file path="strategies/__init__.py">
+# strategies/__init__.py
+from strategies.ai_strategy import AIStrategy
+from strategies.base_strategy import BaseStrategy
+from strategies.classic_strategy import ClassicStrategy
+from strategies.faker_generator import FakerGenerator
+from strategies.probability_engine import (
+    ProbabilityEngineError,
+    distribute_fallback_weights,
+    normalize_weights,
+    weighted_choice,
+)
+from strategies.rule_resolver import HierarchicalRuleResolver, RuleResolverError
+
+__all__ = [
+    "AIStrategy",
+    "BaseStrategy",
+    "ClassicStrategy",
+    "FakerGenerator",
+    "HierarchicalRuleResolver",
+    "ProbabilityEngineError",
+    "RuleResolverError",
+    "distribute_fallback_weights",
+    "normalize_weights",
+    "weighted_choice",
+]
+</file>
+
+<file path="strategies/classic_strategy.py">
+# strategies/classic_strategy.py
+from __future__ import annotations
+
+import random
+from typing import Any
+
+from core.models import ParsedForm, RuleDistribution
+from strategies.base_strategy import BaseStrategy
+from strategies.faker_generator import FakerGenerator
+from strategies.probability_engine import weighted_choice
+from strategies.rule_resolver import HierarchicalRuleResolver
+
+
+class ClassicStrategy(BaseStrategy):
+    """Deterministic weighted-random form filling strategy."""
+
+    def __init__(
+        self,
+        resolver: HierarchicalRuleResolver | None = None,
+        generator: FakerGenerator | None = None,
+    ) -> None:
+        self._resolver = resolver
+        self._generator = generator
+
+    def generate_payload(
+        self,
+        parsed_form: ParsedForm,
+        rules: RuleDistribution,
+    ) -> dict[str, Any]:
+        """Generate payload combining rule resolver and data generator."""
+        generator = self._generator
+        if generator is None and rules.global_seed is not None:
+            generator = FakerGenerator(seed=rules.global_seed)
+        elif generator is None:
+            generator = FakerGenerator()
+
+        resolver = self._resolver or HierarchicalRuleResolver(rules)
+
+        if rules.global_seed is not None:
+            random.seed(rules.global_seed)
+
+        payload: dict[str, Any] = {}
+
+        for field in parsed_form.fields:
+            # 0. Ekstrak aturan spesifik dari YAML untuk ID pertanyaan ini
+            rule = next((r for r in rules.form_schema.questions if r.question_id == field.entry_id), None)
+
+            # 1. PRIORITAS UTAMA: Patuhi YAML jika menggunakan random_weighted dan ada opsi (mengatasi fallback TEXT)
+            if rule and rule.fill_strategy == "random_weighted" and rule.options:
+                opts = [opt.option_text for opt in rule.options]
+                w = [opt.weight for opt in rule.options]
+                selected_option = weighted_choice(opts, w, seed=None)
+                
+                # Pastikan format output sesuai dengan kebutuhan Google (Checkbox butuh list)
+                if field.field_type == "CHECKBOX" or rule.question_type == "checkbox":
+                    payload[field.entry_id] = [selected_option]
+                else:
+                    payload[field.entry_id] = selected_option
+                continue
+
+            # 2. PRIORITAS KEDUA: Jika YAML secara eksplisit memaksa Faker tertentu
+            if rule and rule.fill_strategy.startswith("faker_"):
+                payload[field.entry_id] = generator.generate(field.title, "TEXT")
+                continue
+
+            # 3. JIKA TIDAK ADA DI YAML ATAU TIDAK MATCH: Fallback ke logika bawaan Parser
+            if field.field_type in {"RADIO", "DROPDOWN", "SCALE"}:
+                if field.options:
+                    weights = resolver.resolve_for_field(field)
+                    payload[field.entry_id] = weighted_choice(
+                        field.options, weights, seed=None
+                    )
+                else:
+                    payload[field.entry_id] = ""
+
+            elif field.field_type == "CHECKBOX":
+                if field.options:
+                    weights = resolver.resolve_for_field(field)
+                    selected = weighted_choice(
+                        field.options, weights, seed=None
+                    )
+                    payload[field.entry_id] = [selected]
+                else:
+                    payload[field.entry_id] = []
+
+            elif field.field_type == "GRID":
+                if field.options:
+                    weights = resolver.resolve_for_field(field)
+                    payload[field.entry_id] = weighted_choice(
+                        field.options, weights, seed=None
+                    )
+                else:
+                    payload[field.entry_id] = ""
+
+            else:
+                payload[field.entry_id] = generator.generate(
+                    field.title, field.field_type
+                )
+
+        return payload
+</file>
+
+<file path="tests/test_gform_parser.py">
+# tests/test_gform_parser.py
+from __future__ import annotations
+
+import pytest
+
+from adapters.gform_parser import (
+    extract_fb_public_load_data,
+    map_raw_to_parsed_form,
+    sanitize_fb_data,
+)
+from core.models import GFormMappingError, GFormParseError, ParsedForm
+
+
+class TestExtractFbPublicLoadData:
+    def test_extract_success(self) -> None:
+        html = (
+            "<html><head></head><body>"
+            '<script>var FB_PUBLIC_LOAD_DATA_ = [null, null];</script>'
+            "</body></html>"
+        )
+        result = extract_fb_public_load_data(html)
+        assert "FB_PUBLIC_LOAD_DATA_" in result
+
+    def test_extract_missing_raises(self) -> None:
+        html = "<html><body><script>var OTHER = 1;</script></body></html>"
+        with pytest.raises(GFormParseError):
+            extract_fb_public_load_data(html)
+
+
+class TestSanitizeFbData:
+    def test_sanitize_valid(self) -> None:
+        raw = 'var FB_PUBLIC_LOAD_DATA_ = [null, [1, "Title", null, null]];'
+        result = sanitize_fb_data(raw)
+        assert isinstance(result, list)
+        assert result[1] == [1, "Title", None, None]
+
+    def test_sanitize_invalid_json(self) -> None:
+        raw = "var FB_PUBLIC_LOAD_DATA_ = [invalid;"
+        with pytest.raises(GFormParseError):
+            sanitize_fb_data(raw)
+
+    def test_sanitize_no_match(self) -> None:
+        raw = "var OTHER = 1;"
+        with pytest.raises(GFormParseError):
+            sanitize_fb_data(raw)
+
+
+class TestMapRawToParsedForm:
+    def test_map_minimal_valid(self) -> None:
+        # Menggunakan struktur pembungkus baru yang sesuai dengan form nyata
+        raw = [
+            None,  # Index 0
+            [
+                "Test Form",  # Index 1[0]: Judul Form
+                [
+                    # Index 1[1]: Array pertanyaan dimasukkan di sini
+                    [
+                        1000001,       # item[0]: ID Pertanyaan
+                        "Question 1",  # item[1]: Teks Pertanyaan
+                        None,          # item[2]: Deskripsi
+                        3,             # item[3]: Tipe 3 (RADIO)
+                        [
+                            [
+                                1000001,  # entry_id
+                                [
+                                    ["Option A"], 
+                                    ["Option B"]
+                                ],        # Pilihan opsi jawaban
+                                1         # Status wajib (1 = Wajib)
+                            ]
+                        ],
+                    ]
+                ],
+            ],
+        ]
+        
+        parsed = map_raw_to_parsed_form(raw)
+        assert isinstance(parsed, ParsedForm)
+        assert parsed.title == "Test Form"
+        assert len(parsed.fields) == 1
+        assert parsed.fields[0].entry_id == "entry.1000001"
+        assert parsed.fields[0].title == "Question 1"
+        assert parsed.fields[0].field_type == "RADIO"
+        assert parsed.fields[0].options == ["Option A", "Option B"]
+
+    def test_map_missing_title_raises(self) -> None:
+        raw = [None, [None, []]]
+        with pytest.raises(GFormMappingError):
+            map_raw_to_parsed_form(raw)
+
+    def test_map_no_fields_raises(self) -> None:
+        raw = [None, ["Empty Form", [[]]]]
+        with pytest.raises(GFormMappingError):
+            map_raw_to_parsed_form(raw)
+</file>
+
+<file path="tests/test_integration.py">
+# tests/test_integration.py
+from __future__ import annotations
+
+from unittest.mock import MagicMock, patch
+
+import pytest
+
+from adapters.form_submitter import FormSubmitter
+from core.engine import Engine
+from core.models import FormField, FormSchema, ParsedForm, QuestionRule, RuleDistribution
+
+
+class TestEngineInitialization:
+    def test_init_with_defaults(self) -> None:
+        engine = Engine("https://example.com/viewform")
+        assert engine._url == "https://example.com/viewform"
+        assert engine._strategy is not None
+
+    def test_init_with_custom_strategy(self) -> None:
+        mock_strategy = MagicMock()
+        engine = Engine("https://example.com/viewform", strategy=mock_strategy)
+        assert engine._strategy is mock_strategy
+
+
+class TestEnginePipeline:
+    def _make_engine(self) -> Engine:
+        return Engine("https://example.com/viewform")
+
+    def test_load_configs(self, tmp_path: pytest.TempPathFactory) -> None:
+        config_file = tmp_path / "app_settings.yaml"
+        config_file.write_text(
+            "mode: classic\ntarget_url: https://example.com/form\ntimeout: 10\n",
+            encoding="utf-8",
+        )
+        rules_file = tmp_path / "form_rules.yaml"
+        rules_file.write_text(
+            "form_schema:\n  form_id: f1\n  title: Test\n  questions:\n    - question_id: q1\n      question_type: text\n",
+            encoding="utf-8",
+        )
+
+        engine = Engine(
+            "https://example.com/viewform",
+            config_path=config_file,
+            rules_path=rules_file,
+        )
+        engine.load_configs()
+        assert engine._config is not None
+        assert engine._rules is not None
+
+    @patch("core.engine.GFormNetworkFetcher")
+    @patch("core.engine.extract_fb_public_load_data")
+    @patch("core.engine.sanitize_fb_data")
+    @patch("core.engine.map_raw_to_parsed_form")
+    def test_parse_form(self, mock_map, mock_sanitize, mock_extract, mock_fetcher) -> None:
+        mock_fetcher_instance = MagicMock()
+        mock_fetcher_instance.fetch.return_value = "<html>test</html>"
+        mock_fetcher.return_value = mock_fetcher_instance
+
+        mock_extract.return_value = "var FB_PUBLIC_LOAD_DATA_ = []"
+        mock_sanitize.return_value = []
+        expected = ParsedForm(
+            title="Test",
+            fields=[FormField(entry_id="entry.1", title="Q1", field_type="TEXT")],
+        )
+        mock_map.return_value = expected
+
+        engine = self._make_engine()
+        result = engine.parse_form()
+        assert result.title == "Test"
+        assert engine._parsed_form is not None
+
+    @patch("core.engine.ClassicStrategy.generate_payload")
+    def test_generate_payload(self, mock_generate) -> None:
+        engine = self._make_engine()
+        engine._parsed_form = ParsedForm(
+            title="Test",
+            fields=[FormField(entry_id="entry.1", title="Q1", field_type="TEXT")],
+        )
+        engine._rules = RuleDistribution(
+            form_schema=FormSchema(form_id="f1", title="Test", questions=[QuestionRule(question_id="q1", question_type="text")]),
+            global_seed=42,
+        )
+        mock_generate.return_value = {"entry.1": "Answer"}
+
+        payload = engine.generate_payload()
+        assert payload == {"entry.1": "Answer"}
+        assert engine._payload is not None
+
+    @patch("core.engine.FormSubmitter")
+    def test_submit_success(self, mock_submitter_class) -> None:
+        mock_submitter = MagicMock()
+        mock_resp = MagicMock()
+        mock_resp.text = "<html>Tanggapan Anda telah direkam</html>"
+        mock_submitter.submit_linear_bypass.return_value = mock_resp
+        mock_submitter.is_submission_successful.return_value = True
+        mock_submitter_class.return_value = mock_submitter
+
+        engine = self._make_engine()
+        engine._config = MagicMock()
+        engine._payload = {"entry.1": "Answer"}
+
+        result = engine.submit()
+        assert result is True
+
+    @patch.object(Engine, "load_configs")
+    @patch.object(Engine, "parse_form")
+    @patch.object(Engine, "generate_payload")
+    @patch.object(Engine, "submit")
+    def test_run_pipeline_success(self, mock_submit, mock_generate, mock_parse, mock_load) -> None:
+        mock_submit.return_value = True
+        engine = self._make_engine()
+        result = engine.run()
+        assert result is True
+        mock_load.assert_called_once()
+        mock_parse.assert_called_once()
+        mock_generate.assert_called_once()
+        mock_submit.assert_called_once()
+
+    @patch.object(Engine, "load_configs")
+    def test_run_pipeline_error_handling(self, mock_load) -> None:
+        from core.models import GFormFetchError
+        mock_load.side_effect = GFormFetchError("Network down")
+        engine = self._make_engine()
+        with pytest.raises(GFormFetchError):
+            engine.run()
+
+
+class TestEngineRuntimeOverrides:
+    def test_override_seed(self) -> None:
+        engine = Engine("https://example.com/viewform")
+        engine._rules = RuleDistribution(
+            form_schema=FormSchema(form_id="f1", title="Test", questions=[QuestionRule(question_id="q1", question_type="text")]),
+            global_seed=42,
+        )
+        engine.override_seed(99)
+        assert engine._rules.global_seed == 99
+
+
+class TestE2ESinglePage:
+    """End-to-End test against simple single-page Google Form."""
+
+    _LIVE_URL: str = (
+        "https://docs.google.com/forms/d/e/"
+        "1FAIpQLScTnvT4kOt-rEq6ufMXxPVVPCjchiVUw2AcQD9efr9yJe8pUA/viewform"
+    )
+
+    @patch("adapters.form_submitter.FormSubmitter.submit")
+    @pytest.mark.integration
+    def test_e2e_single_page_submission(self, mock_submit) -> None:
+        # Trik Cerdik: Palsukan balasan sukses dari Google
+        mock_response = MagicMock()
+        mock_response.text = "<html>Tanggapan Anda telah direkam</html>"
+        mock_submit.return_value = mock_response
+
+        engine = Engine(
+            self._LIVE_URL,
+            config_path="config/app_settings.yaml",
+            rules_path="config/form_rules.yaml",
+        )
+        engine.load_configs()
+        engine.parse_form()
+        engine._payload = {
+            "entry.1997237232": "Test User",
+            "entry.2028419894": "Biru",
+            "entry.884944582": "Suka saja",
+        }
+        result = engine.submit()
+        assert result is True
+        mock_submit.assert_called_once() # Pastikan sistem kita benar-benar mencoba menembak
+
+    @patch("adapters.form_submitter.FormSubmitter.submit")
+    @pytest.mark.integration
+    def test_e2e_deterministic_with_seed(self, mock_submit) -> None:
+        mock_response = MagicMock()
+        mock_response.text = "<html>Tanggapan Anda telah direkam</html>"
+        mock_submit.return_value = mock_response
+
+        engine = Engine(
+            self._LIVE_URL,
+            config_path="config/app_settings.yaml",
+            rules_path="config/form_rules.yaml",
+        )
+        engine.override_seed(42)
+        engine.load_configs()
+        engine.parse_form()
+        engine._payload = {
+            "entry.1997237232": "Test User",
+            "entry.2028419894": "Biru",
+            "entry.884944582": "Suka saja",
+        }
+        result = engine.submit()
+        assert result is True
+
+class TestE2ELogicJump:
+    _LOGIC_JUMP_URL: str = (
+        "https://docs.google.com/forms/d/e/"
+        "1FAIpQLSeekmvzzYLJdUoj1gBN24BUyoZ9wsOO5FAlO0F-4B2a887L2A/viewform"
+    )
+
+    @patch("adapters.form_submitter.FormSubmitter.submit")
+    @pytest.mark.integration
+    def test_e2e_logic_jump_routing(self, mock_submit) -> None:
+        mock_response = MagicMock()
+        mock_response.text = "<html>Tanggapan Anda telah direkam</html>"
+        mock_submit.return_value = mock_response
+
+        submitter = FormSubmitter()
+        page1 = {"entry.15615917": "Engineer"}
+        page2 = {"entry.1473990022": ["Python"]}
+        response = submitter.submit_progressive(self._LOGIC_JUMP_URL, [page1, page2])
+        assert submitter.is_submission_successful(response.text) is True
+
+class TestE2EMultiPage:
+    _MULTI_PAGE_URL: str = (
+        "https://docs.google.com/forms/d/e/"
+        "1FAIpQLScrCB40_tIGXUsRQYPfu82tgQSv8-tCUiRwJqK5gacSsxmVNQ/viewform"
+    )
+
+    @patch("adapters.form_submitter.FormSubmitter.submit")
+    @pytest.mark.integration
+    def test_e2e_multi_page_progressive(self, mock_submit) -> None:
+        mock_response = MagicMock()
+        mock_response.text = "<html>Tanggapan Anda telah direkam</html>"
+        mock_submit.return_value = mock_response
+
+        submitter = FormSubmitter()
+        page1 = {
+            "entry.465222290": "Test User",
+            "entry.1196920839": "test@example.com",
+            "entry.1229746919": "Esai panjang",
+        }
+        page2 = {
+            "entry.1165828925": "Full Remote",
+            "entry.408934843": ["Python", "Go"],
+            "entry.320706413": "Engineering",
+            "entry.1331553161": "Sangat Puas",
+            "entry.589641525": "2025-05-25",
+        }
+        response = submitter.submit_progressive(self._MULTI_PAGE_URL, [page1, page2])
+        assert submitter.is_submission_successful(response.text) is True
+</file>
+
+<file path="tests/test_stress_parser.py">
+# tests/test_stress_parser.py
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from adapters.gform_parser import (
+    dump_raw_structure,
+    extract_fb_public_load_data,
+    map_raw_to_parsed_form,
+    sanitize_fb_data,
+)
+from adapters.network_fetcher import GFormNetworkFetcher
+from core.models import FormField, GFormFetchError, GFormMappingError, GFormParseError, GridField
+
+
+class TestStressParserRealWorld:
+    _EXTREME_URL: str = (
+        "https://docs.google.com/forms/d/e/"
+        "1FAIpQLSe-W5sutGmBDVIkYR8a0WkBk8whZSGcOhNAqatjrL0lRCi6tg/viewform"
+    )
+
+    @pytest.fixture(scope="class")
+    def raw_html(self) -> str:
+        fetcher = GFormNetworkFetcher()
+        return fetcher.fetch(self._EXTREME_URL)
+
+    @pytest.fixture(scope="class")
+    def raw_js(self, raw_html: str) -> str:
+        return extract_fb_public_load_data(raw_html)
+
+    @pytest.fixture(scope="class")
+    def raw_data(self, raw_js: str) -> dict:
+        return sanitize_fb_data(raw_js)
+
+    @pytest.fixture(scope="class")
+    def parsed_form(self, raw_data: dict) -> dict:
+        return map_raw_to_parsed_form(raw_data)
+
+    def test_debug_dump_structure(self, raw_data: dict) -> None:
+        dump_raw_structure(raw_data, Path("debug_mutant.json"))
+        assert Path("debug_mutant.json").exists()
+
+    def test_fetch_success(self, raw_html: str) -> None:
+        assert len(raw_html) > 1000
+        assert "FB_PUBLIC_LOAD_DATA_" in raw_html
+
+    def test_extraction_success(self, raw_js: str) -> None:
+        assert "var FB_PUBLIC_LOAD_DATA_" in raw_js
+
+    def test_sanitization_success(self, raw_data: dict) -> None:
+        assert isinstance(raw_data, (dict, list))
+        assert len(raw_data) >= 2
+
+    def test_parsing_success(self, parsed_form: dict) -> None:
+        assert parsed_form.title
+        assert len(parsed_form.fields) > 0
+
+    def test_no_keyerror_or_index_mismatch(self, parsed_form: dict) -> None:
+        for field in parsed_form.fields:
+            assert field.entry_id.startswith("entry.")
+            assert field.title
+            assert field.field_type
+
+    def test_field_types_populated(self, parsed_form: dict) -> None:
+        types = {f.field_type for f in parsed_form.fields}
+        assert len(types) >= 1
+
+    def test_options_extracted_for_choice_fields(self, parsed_form: dict) -> None:
+        choice_fields = [
+            f for f in parsed_form.fields
+            if f.field_type in {"RADIO", "CHECKBOX", "DROPDOWN"}
+        ]
+        for field in choice_fields:
+            assert len(field.options) > 0, f"{field.title} has no options"
+
+    def test_grid_fields_have_rows_and_columns(self, parsed_form: dict) -> None:
+        grid_fields = [f for f in parsed_form.fields if isinstance(f, GridField)]
+        for field in grid_fields:
+            assert len(field.rows) > 0 or len(field.columns) > 0, (
+                f"{field.title} grid lacks rows/columns"
+            )
+
+    def test_required_flag_present(self, parsed_form: dict) -> None:
+        required_count = sum(1 for f in parsed_form.fields if f.required)
+        assert required_count >= 0
+
+    def test_entry_id_format(self, parsed_form: dict) -> None:
+        for field in parsed_form.fields:
+            parts = field.entry_id.split(".")
+            assert len(parts) == 2
+            assert parts[0] == "entry"
+            assert parts[1].isdigit()
+
+    def test_all_titles_non_empty(self, parsed_form: dict) -> None:
+        for field in parsed_form.fields:
+            assert field.title.strip()
+
+    def test_no_duplicate_entry_ids(self, parsed_form: dict) -> None:
+        entry_ids = [f.entry_id for f in parsed_form.fields]
+        assert len(entry_ids) == len(set(entry_ids))
+</file>
+
+<file path="utils/get_ids.py">
+import argparse
+import sys
+from adapters.network_fetcher import GFormNetworkFetcher
+from adapters.gform_parser import (
+    extract_fb_public_load_data,
+    map_raw_to_parsed_form,
+    sanitize_fb_data,
+)
+
+# uv run python utils/get_ids.py "LINK_GFORM_ANDA" > ~/Documents/Library/Mind/Warung/testing_ids.md
+def extract_ids(url: str) -> None:
+    fetcher = GFormNetworkFetcher()
+    try:
+        html = fetcher.fetch(url)
+        raw_js = extract_fb_public_load_data(html)
+        raw_data = sanitize_fb_data(raw_js)
+        form = map_raw_to_parsed_form(raw_data)
+
+        print(f"\n=== FORM: {form.title} ===")
+        for field in form.fields:
+            print(f'"{field.entry_id}": "JAWABAN",  # {field.title} ({field.field_type})')
+            
+    except Exception as exc:
+        print(f"\n[ERROR] Gagal memparsing form di URL: {url}")
+        print(f"Detail: {exc}")
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Google Form Entry ID Extractor")
+    parser.add_argument("urls", nargs="*", help="URL Google Form target")
+    parser.add_argument("-v", "--verbose", action="store_true", help="Verbose output")
+    
+    args = parser.parse_args()
+    
+    if not args.urls:
+        print("Silakan masukkan URL. Contoh:")
+        print("uv run python utils/get_ids.py https://docs.google.com/forms/...")
+        sys.exit(1)
+        
+    for target_url in args.urls:
+        extract_ids(target_url)
+</file>
+
+<file path="main.py">
+# main.py
+from __future__ import annotations
+
+import argparse
+import logging
+import sys
+from pathlib import Path
+
+from adapters.config_loader import load_all_configs
+from core.engine import Engine
+from strategies.classic_strategy import ClassicStrategy
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="form-prefiller",
+        description="Automated Google Form submission with configurable strategies.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument(
+        "--url",
+        type=str,
+        help="Target Google Form URL (overrides YAML config)",
+    )
+    parser.add_argument(
+        "--count",
+        type=int,
+        help="Number of submissions to generate (overrides YAML config)",
+    )
+    parser.add_argument(
+        "--mode",
+        type=str,
+        choices=["classic", "ai"],
+        help="Execution mode: classic (weighted random) or ai (AI-powered)",
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        help="Deterministic seed for reproducible submissions",
+    )
+    parser.add_argument(
+        "--config",
+        type=str,
+        default="config/app_settings.yaml",
+        help="Path to app_settings.yaml",
+    )
+    parser.add_argument(
+        "--rules",
+        type=str,
+        default="config/form_rules.yaml",
+        help="Path to form_rules.yaml",
+    )
+    parser.add_argument(
+        "--submitter",
+        type=str,
+        default="config/submitter_config.yaml",
+        help="Path to submitter_config.yaml",
+    )
+    parser.add_argument(
+        "--debug",
+        "-v",
+        action="store_true",
+        help="Enable verbose DEBUG logging",
+    )
+    return parser
+
+
+def _configure_logging(debug: bool) -> None:
+    level = logging.DEBUG if debug else logging.INFO
+    logging.basicConfig(
+        level=level,
+        format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+        stream=sys.stdout,
+    )
+    if not debug:
+        logging.getLogger("urllib3").setLevel(logging.WARNING)
+
+
+def _override_from_cli(
+    settings: Any,
+    args: argparse.Namespace,
+) -> None:
+    """Apply CLI argument overrides to loaded settings."""
+    if args.url is not None:
+        settings.target_url = args.url
+    if args.count is not None:
+        settings.count = args.count
+    if args.mode is not None:
+        settings.mode = args.mode
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+
+    _configure_logging(args.debug)
+
+    try:
+        app_settings, rules, submitter_config = load_all_configs(
+            app_settings_path=args.config,
+            form_rules_path=args.rules,
+            submitter_config_path=args.submitter,
+        )
+    except Exception as exc:
+        logging.error(f"Config loading failed: {exc}")
+        return 1
+
+    _override_from_cli(app_settings, args)
+
+    if app_settings.target_url is None:
+        logging.error("No target URL provided. Use --url or set in YAML.")
+        return 1
+
+    if args.seed is not None:
+        rules.global_seed = args.seed
+
+    strategy = ClassicStrategy()
+    engine = Engine(
+        url=app_settings.target_url,
+        config_path=args.config,
+        rules_path=args.rules,
+        strategy=strategy,
+    )
+
+    success_count = 0
+    for i in range(app_settings.count):
+        try:
+            result = engine.run()
+            if result:
+                success_count += 1
+                logging.info(f"Submission {i + 1}/{app_settings.count} succeeded")
+            else:
+                logging.warning(f"Submission {i + 1}/{app_settings.count} failed validation")
+        except Exception as exc:
+            logging.error(f"Submission {i + 1}/{app_settings.count} crashed: {exc}")
+            return 1
+
+    logging.info(f"Completed: {success_count}/{app_settings.count} submissions successful")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+</file>
+
+<file path="pyproject.toml">
+[project]
+name = "submitter"
+version = "0.1.0"
+description = "Google Form Prefiller with Hexagonal Architecture"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "PyYAML>=6.0.1",
+    "pydantic>=2.5.0",
+    "Faker>=22.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "mypy>=1.7.0",
+    "ruff>=0.1.0",
+    "types-requests>=2.31.0",
+    "types-beautifulsoup4>=4.12.0",
+]
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: marks tests as end-to-end integration tests requiring internet access",
+]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_ignores = true
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+package = false
+</file>
+
+<file path="adapters/config_loader.py">
+# adapters/config_loader.py
+from pathlib import Path
+from typing import Any
+
+import yaml
+from pydantic import ValidationError
+
+from core.models import AppSettings, RuleDistribution, SubmitterConfig
+
+class ConfigLoaderError(Exception):
+    """Raised when YAML parsing or Pydantic schema validation fails."""
+
+
+def load_app_settings(path: Path) -> AppSettings:
+    """Load and validate app_settings.yaml into AppSettings."""
+    raw: Any = _read_yaml(path)
+    try:
+        return AppSettings.model_validate(raw)
+    except ValidationError as exc:
+        raise ConfigLoaderError(f"Schema mismatch in app_settings: {exc}") from exc
+
+
+def load_form_rules(path: Path) -> RuleDistribution:
+    """Load and validate form_rules.yaml into RuleDistribution."""
+    raw: Any = _read_yaml(path)
+    try:
+        return RuleDistribution.model_validate(raw)
+    except ValidationError as exc:
+        raise ConfigLoaderError(f"Schema mismatch in form_rules: {exc}") from exc
+
+
+def load_submitter_config(path: Path) -> SubmitterConfig:
+    """Load and validate submitter_config.yaml into SubmitterConfig."""
+    raw: Any = _read_yaml(path)
+    try:
+        return SubmitterConfig.model_validate(raw)
+    except ValidationError as exc:
+        raise ConfigLoaderError(f"Schema mismatch in submitter_config: {exc}") from exc
+
+
+def load_all_configs(
+    app_settings_path: str | Path = "config/app_settings.yaml",
+    form_rules_path: str | Path = "config/form_rules.yaml",
+    submitter_config_path: str | Path = "config/submitter_config.yaml",
+) -> tuple[AppSettings, RuleDistribution, SubmitterConfig]:
+    """Load all three config files into a unified execution context.
+
+    Args:
+        app_settings_path: Path to app_settings.yaml.
+        form_rules_path: Path to form_rules.yaml.
+        submitter_config_path: Path to submitter_config.yaml.
+
+    Returns:
+        Tuple of (AppSettings, RuleDistribution, SubmitterConfig).
+    """
+    return (
+        load_app_settings(Path(app_settings_path)),
+        load_form_rules(Path(form_rules_path)),
+        load_submitter_config(Path(submitter_config_path)),
+    )
+
+
+def _read_yaml(path: Path) -> Any:
+    """Read a YAML file and return its parsed content."""
+    if not path.exists():
+        raise ConfigLoaderError(f"File not found: {path}")
+    try:
+        with path.open("r", encoding="utf-8") as f:
+            return yaml.safe_load(f)
+    except yaml.YAMLError as exc:
+        raise ConfigLoaderError(f"YAML syntax error: {exc}") from exc
+</file>
+
+<file path="adapters/form_submitter.py">
+# adapters/form_submitter.py
+from __future__ import annotations
+
+import time
+from typing import Any
+
+import requests
+
+from adapters.fingerprint import FingerprintRotator
+from adapters.payload_builder import build_submission_payload
+from adapters.token_extractor import extract_hidden_tokens
+from core.models import GFormSubmitError
+
+
+class FormSubmitter:
+    """HTTP client with per-request session isolation and fingerprint rotation."""
+
+    def __init__(
+        self,
+        session: requests.Session | None = None,
+        rotator: FingerprintRotator | None = None,
+    ) -> None:
+        self._session = session
+        self._rotator = rotator or FingerprintRotator()
+
+    def _create_isolated_session(self) -> requests.Session:
+        """Build fresh session with rotated fingerprint."""
+        session = requests.Session()
+        headers = self._rotator.rotate()
+        session.headers.update(headers)
+        return session
+
+    @staticmethod
+    def _to_response_url(view_url: str) -> str:
+        return view_url.replace("/viewform", "/formResponse")
+
+    def submit(
+        self,
+        response_url: str,
+        payload: dict[str, Any],
+        timeout: int = 30,
+        max_retries: int = 3,
+    ) -> requests.Response:
+        last_exception: Exception | None = None
+        session = self._session or self._create_isolated_session()
+
+        for attempt in range(max_retries + 1):
+            try:
+                # PERBAIKAN UTAMA: Tidak ada lagi tanda titik-titik ( ... )
+                response = session.post(
+                    response_url,
+                    data=payload,
+                    timeout=timeout,
+                    allow_redirects=True,
+                )
+                response.raise_for_status()
+                return response
+            except (requests.ConnectionError, requests.ReadTimeout) as exc:
+                last_exception = exc
+                if attempt < max_retries:
+                    time.sleep(2 ** attempt)
+            except requests.HTTPError as exc:
+                raise GFormSubmitError(
+                    f"HTTP {exc.response.status_code if exc.response else 'unknown'}"
+                ) from exc
+                
+        # Jaring pengaman mutlak agar linter tidak protes "response is possibly unbound"
+        raise GFormSubmitError(f"Max retries exceeded: {last_exception}") from last_exception
+
+    def submit_linear_bypass(
+        self,
+        view_url: str,
+        answers: dict[str, Any],
+        page_count: int,
+    ) -> requests.Response:
+        session = self._create_isolated_session()
+        html = self._fetch_view_page(view_url, session)
+        tokens = extract_hidden_tokens(html)
+        page_history = ",".join(str(i) for i in range(page_count + 1))
+        payload = build_submission_payload(answers, tokens, page_history)
+        response_url = self._to_response_url(view_url)
+        return self._post_with_session(session, response_url, payload)
+
+    def submit_progressive(
+        self,
+        view_url: str,
+        answers_by_page: list[dict[str, Any]],
+    ) -> requests.Response:
+        session = self._create_isolated_session()
+        current_url = view_url
+        draft_response: str | None = None
+
+        for page_idx, page_answers in enumerate(answers_by_page):
+            html = self._fetch_view_page(current_url, session)
+            tokens = extract_hidden_tokens(html)
+
+            if draft_response:
+                tokens["draftResponse"] = draft_response
+
+            tokens["pageHistory"] = ",".join(str(i) for i in range(page_idx + 1))
+            payload = build_submission_payload(page_answers, tokens)
+            response_url = self._to_response_url(current_url)
+
+            response = self._post_with_session(session, response_url, payload)
+
+            if self.is_submission_successful(response.text):
+                return response
+
+            draft_response = self._extract_draft_response(response.text)
+            if draft_response is None and page_idx < len(answers_by_page) - 1:
+                raise GFormSubmitError("Cannot extract draftResponse for next page")
+
+            current_url = response.url
+
+        return response
+
+    def is_submission_successful(self, html: str) -> bool:
+        indicators = [
+            "Tanggapan Anda telah direkam",
+            "Response telah direkam",
+            "Your response has been recorded",
+            "Thanks for submitting",
+            "Terima kasih telah mengirimkan",
+            "Formulir telah disubmit",
+            "Form telah terkirim",
+        ]
+        lower_html = html.lower()
+        return any(ind.lower() in lower_html for ind in indicators)
+
+    def _fetch_view_page(self, url: str, session: requests.Session) -> str:
+        response = session.get(url, timeout=30, allow_redirects=True)
+        response.raise_for_status()
+        return response.text
+
+    def _post_with_session(
+        self,
+        session: requests.Session,
+        response_url: str,
+        payload: dict[str, Any],
+    ) -> requests.Response:
+        try:
+            response = session.post(
+                response_url,
+                data=payload,
+                timeout=30,
+                allow_redirects=True,
+            )
+            response.raise_for_status()
+            return response
+        except (requests.ConnectionError, requests.ReadTimeout) as exc:
+            raise GFormSubmitError(f"Network error: {exc}") from exc
+        except requests.HTTPError as exc:
+            raise GFormSubmitError(
+                f"HTTP {exc.response.status_code if exc.response else 'unknown'}"
+            ) from exc
+
+    def _extract_draft_response(self, html: str) -> str | None:
+        tokens = extract_hidden_tokens(html)
+        return tokens.get("draftResponse")
+</file>
+
+<file path="config/app_settings.yaml">
+# config/app_settings.yaml
+mode: classic
+target_url: "https://docs.google.com/forms/d/e/1FAIpQLSf_dxIC9GGkMTTzO_HGnWZb69deAy5tbrIBG8jILyIcMIL12A/viewform"
+timeout: 30
+max_retries: 3
+delay_min: 10.0
+delay_max: 20.0
+start_time: null
+count: 1
+</file>
+
+<file path="config/form_rules.yaml">
+# config/form_rules.yaml
+
+# ---------------------------------------------------------
+# YAML ANCHORS (Template Jawaban untuk dipakai ulang)
+# ---------------------------------------------------------
+.likert_standard: &likert_standard
+  fill_strategy: "random_weighted"
+  options:
+    - option_text: "1 - Sangat Tidak Setuju"
+      weight: 0.10
+    - option_text: "2 - Tidak Setuju"
+      weight: 0.20
+    - option_text: "3 - Netral"
+      weight: 0.40
+    - option_text: "4 - Setuju"
+      weight: 0.20
+    - option_text: "5 - Sangat Setuju"
+      weight: 0.10
+
+.likert_positif: &likert_positif
+  fill_strategy: "random_weighted"
+  options:
+    - option_text: "1 - Sangat Tidak Setuju"
+      weight: 0.05
+    - option_text: "2 - Tidak Setuju"
+      weight: 0.10
+    - option_text: "3 - Netral"
+      weight: 0.25
+    - option_text: "4 - Setuju"
+      weight: 0.40
+    - option_text: "5 - Sangat Setuju"
+      weight: 0.20
+
+# ---------------------------------------------------------
+# FORM SCHEMA & RULES
+# ---------------------------------------------------------
+form_schema:
+  form_id: "kuesioner_skripsi_01"
+  title: "Kuesioner Psikologi UNJ"
+  questions:
+    # --- INFORMED CONSENT ---
+    - question_id: "entry.1515363817"
+      question_type: "radio"
+      required: true
+      options:
+        - option_text: "Ya, saya bersedia berpartisipasi"
+          weight: 1.0
+
+    # --- DATA DEMOGRAFI ---
+    - question_id: "entry.1345047880" # Inisial
+      question_type: "text"
+      fill_strategy: "faker_first_name"
+      
+    - question_id: "entry.764117291" # Usia
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "23"
+          weight: 0.20
+        - option_text: "25"
+          weight: 0.30
+        - option_text: "27"
+          weight: 0.30
+        - option_text: "30"
+          weight: 0.20
+
+    - question_id: "entry.1120635283" # Jenis Kelamin
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Laki-laki"
+          weight: 0.45
+        - option_text: "Perempuan"
+          weight: 0.55
+
+    - question_id: "entry.1019738304" # Mode Bekerja
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Work From Office (WFO)"
+          weight: 0.80
+        - option_text: "Hybrid"
+          weight: 0.20
+
+    - question_id: "entry.520324998" # Bidang Pekerjaan
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Administrasi"
+          weight: 0.25
+        - option_text: "IT / Teknologi"
+          weight: 0.20
+        - option_text: "Keuangan"
+          weight: 0.20
+        - option_text: "Pemasaran / Marketing"
+          weight: 0.20
+        - option_text: "HRD"
+          weight: 0.15
+
+    - question_id: "entry.235167398" # Domisili Tinggal
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Depok"
+          weight: 0.30
+        - option_text: "Bogor"
+          weight: 0.30
+        - option_text: "Bekasi"
+          weight: 0.25
+        - option_text: "Tangerang"
+          weight: 0.15
+
+    - question_id: "entry.228496304" # Domisili Kerja
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Jakarta Selatan"
+          weight: 0.40
+        - option_text: "Jakarta Pusat"
+          weight: 0.40
+        - option_text: "Jakarta Barat"
+          weight: 0.20
+
+    # --- DATA COMMUTING ---
+    - question_id: "entry.1200626521" # Jalur KRL (Checkbox)
+      question_type: "checkbox"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Bogor Line"
+          weight: 0.60
+        - option_text: "Cikarang Line"
+          weight: 0.40
+
+    - question_id: "entry.1650620219" # Stasiun Berangkat
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Depok"
+          weight: 0.30
+        - option_text: "Bogor"
+          weight: 0.30
+        - option_text: "Citayam"
+          weight: 0.20
+        - option_text: "Bekasi"
+          weight: 0.20
+
+    - question_id: "entry.1723345143" # Stasiun Tujuan
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Manggarai"
+          weight: 0.40
+        - option_text: "Sudirman"
+          weight: 0.35
+        - option_text: "Tanah Abang"
+          weight: 0.25
+
+    - question_id: "entry.955752150" # Waktu Berangkat (menit)
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "60"
+          weight: 0.20
+        - option_text: "90"
+          weight: 0.50
+        - option_text: "120"
+          weight: 0.30
+
+    - question_id: "entry.138893157" # Pulang rute sama?
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Ya"
+          weight: 1.0
+
+    - question_id: "entry.689401993" # Stasiun Pulang Dari
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Sudirman"
+          weight: 0.40
+        - option_text: "Manggarai"
+          weight: 0.35
+        - option_text: "Tanah Abang"
+          weight: 0.25
+
+    - question_id: "entry.1407098801" # Stasiun Pulang Ke
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "Depok"
+          weight: 0.30
+        - option_text: "Bogor"
+          weight: 0.30
+        - option_text: "Citayam"
+          weight: 0.20
+        - option_text: "Bekasi"
+          weight: 0.20
+
+    - question_id: "entry.994746135" # Waktu Pulang (menit)
+      question_type: "text"
+      fill_strategy: "random_weighted"
+      options:
+        - option_text: "60"
+          weight: 0.15
+        - option_text: "90"
+          weight: 0.45
+        - option_text: "120"
+          weight: 0.40
+
+    # --- BAGIAN I: COMMUTING STRESS (Standard Likert) ---
+    - question_id: "entry.1975360195"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.766883794"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1640405722"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1087120447"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.625055344"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.480827651"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1496891586"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.118037033"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1979943782"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1620805998"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.554438669"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1156475036"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1620449702"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.282698131"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.134615973"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1805690206"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1360456892"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.756430796"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.760322794"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.143531613"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1081703952"
+      question_type: "radio"
+      <<: *likert_standard
+
+    # --- BAGIAN II: MINDFULNESS ---
+    - question_id: "entry.161291210"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1744615006"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1680283680"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.225496083"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.184592264"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.2048382172"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1881637118"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1556772227"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.52945419"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.123802934"
+      question_type: "radio"
+      <<: *likert_standard
+
+    # --- BAGIAN III: WORK ENGAGEMENT (Positif) ---
+    - question_id: "entry.1905940470"
+      question_type: "radio"
+      <<: *likert_positif
+    - question_id: "entry.157732393"
+      question_type: "radio"
+      <<: *likert_positif
+    - question_id: "entry.1498968025"
+      question_type: "radio"
+      <<: *likert_positif
+    - question_id: "entry.1615644547"
+      question_type: "radio"
+      <<: *likert_positif
+    - question_id: "entry.2132071064"
+      question_type: "radio"
+      <<: *likert_positif
+    - question_id: "entry.1702690717"
+      question_type: "radio"
+      <<: *likert_positif
+    - question_id: "entry.613336625"
+      question_type: "radio"
+      <<: *likert_positif
+    - question_id: "entry.619770802"
+      question_type: "radio"
+      <<: *likert_positif
+    - question_id: "entry.1648794961"
+      question_type: "radio"
+      <<: *likert_positif
+
+    # --- BAGIAN IV: POS ---
+    - question_id: "entry.1562587401"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.791714143"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.577645090"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1304574718"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1934675153"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.163329523"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.1523345392"
+      question_type: "radio"
+      <<: *likert_standard
+    - question_id: "entry.350700200"
+      question_type: "radio"
+      <<: *likert_standard
+
+global_seed: null
+distributions: {}
+section_rules: {}
+global_default_weights: [0.25, 0.25, 0.25, 0.25]
+</file>
+
+<file path="core/models.py">
+# core/models.py
+from __future__ import annotations
+from typing import Any
+from datetime import datetime
+from enum import Enum
+
+from pydantic import BaseModel, Field, field_validator
+
+
+class Mode(str, Enum):
+    AI = "ai"
+    CLASSIC = "classic"
+
+
+class AppSettings(BaseModel):
+    mode: Mode = Field(default=Mode.CLASSIC)
+    target_url: str | None = Field(default=None)
+    timeout: int = Field(default=30, ge=1, le=300)
+    max_retries: int = Field(default=3, ge=0, le=10)
+    delay_min: float = Field(default=0.5, ge=0.0)
+    delay_max: float = Field(default=2.0, ge=0.0)
+    start_time: datetime | None = Field(default=None)
+    count: int = Field(default=1, ge=1, le=10000)
+
+    @field_validator("target_url")
+    @classmethod
+    def _validate_url(cls, v: str | None) -> str | None:
+        if v is None:
+            return v
+        if not v.startswith(("http://", "https://")):
+            raise ValueError("URL must start with http:// or https://")
+        return v
+
+    @field_validator("delay_max")
+    @classmethod
+    def _validate_delay_max(cls, v: float, info: Any) -> float:
+        min_val = info.data.get("delay_min", 0.0)
+        if v < min_val:
+            raise ValueError("delay_max must be >= delay_min")
+        return v
+
+
+class SubmitterConfig(BaseModel):
+    faker_locale: str = Field(default="id_ID")
+    keyword_map: dict[str, str] = Field(default_factory=dict)
+    fallback_values: dict[str, str] = Field(default_factory=dict)
+    user_agent: str = Field(
+        default=(
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/120.0.0.0 Safari/537.36"
+        )
+    )
+    referer: str = Field(default="")
+
+
+class OptionWeight(BaseModel):
+    option_text: str = Field(..., min_length=1)
+    weight: float = Field(..., ge=0.0, le=1.0)
+
+
+class QuestionRule(BaseModel):
+    question_id: str = Field(..., pattern=r"^[a-zA-Z0-9_.-]+$")
+    question_type: str = Field(..., min_length=1)
+    required: bool = Field(default=False)
+    options: list[OptionWeight] = Field(default_factory=list)
+    fill_strategy: str = Field(default="random_weighted", min_length=1)
+    target_count: int | None = Field(default=None, ge=1)
+
+
+class FormSchema(BaseModel):
+    form_id: str = Field(..., pattern=r"^[a-zA-Z0-9_-]+$")
+    title: str = Field(..., min_length=1)
+    questions: list[QuestionRule] = Field(..., min_length=1)
+
+
+class RuleDistribution(BaseModel):
+    form_schema: FormSchema
+    global_seed: int | None = Field(default=None, ge=0)
+    distributions: dict[str, list[float]] = Field(default_factory=dict)
+    section_rules: dict[str, list[float]] = Field(default_factory=dict)
+    global_default_weights: list[float] = Field(default_factory=list)
+
+
+class FormField(BaseModel):
+    entry_id: str = Field(..., pattern=r"^entry\.\d+$")
+    title: str = Field(..., min_length=1)
+    field_type: str = Field(..., min_length=1)
+    required: bool = Field(default=False)
+    options: list[str] = Field(default_factory=list)
+
+
+class ParsedForm(BaseModel):
+    form_id: str | None = Field(default=None)
+    title: str = Field(..., min_length=1)
+    fields: list[FormField] = Field(..., min_length=1)
+
+
+class GFormFetchError(Exception):
+    """Raised when HTTP request to Google Form fails."""
+
+
+class GFormParseError(Exception):
+    """Raised when FB_PUBLIC_LOAD_DATA_ cannot be extracted from HTML."""
+
+
+class GFormMappingError(Exception):
+    """Raised when raw array structure cannot be mapped to Pydantic models."""
+
+
+class GridField(FormField):
+    rows: list[str] = Field(default_factory=list)
+    columns: list[str] = Field(default_factory=list)
+
+
+class GFormSubmitError(Exception):
+    """Raised when form submission fails."""
+
+
+class SubmissionValidationError(Exception):
+    """Raised when submission response cannot be validated."""
+</file>
+
+<file path="core/engine.py">
+# core/engine.py
+from __future__ import annotations
+
+import logging
+from pathlib import Path
+from typing import Any
+
+from adapters.config_loader import load_app_settings, load_form_rules
+from adapters.form_submitter import FormSubmitter
+from adapters.gform_parser import (
+    extract_fb_public_load_data,
+    map_raw_to_parsed_form,
+    sanitize_fb_data,
+)
+from adapters.network_fetcher import GFormNetworkFetcher
+from core.models import AppSettings, GFormFetchError, GFormMappingError, GFormParseError, GFormSubmitError, ParsedForm, RuleDistribution
+from strategies.base_strategy import BaseStrategy
+from strategies.classic_strategy import ClassicStrategy
+
+logger = logging.getLogger(__name__)
+
+
+class Engine:
+    """Facade orchestrating config loading, parsing, payload generation, and submission."""
+
+    def __init__(
+        self,
+        url: str,
+        config_path: str | Path = "config/app_settings.yaml",
+        rules_path: str | Path = "config/form_rules.yaml",
+        strategy: BaseStrategy | None = None,
+    ) -> None:
+        self._url = url
+        self._config_path = Path(config_path)
+        self._rules_path = Path(rules_path)
+        self._strategy = strategy or ClassicStrategy()
+        self._config: AppSettings | None = None
+        self._rules: RuleDistribution | None = None
+        self._parsed_form: ParsedForm | None = None
+        self._payload: dict[str, Any] | None = None
+
+    def load_configs(self) -> None:
+        """Load YAML configs into Pydantic models."""
+        logger.info("Loading configurations...")
+        self._config = load_app_settings(self._config_path)
+        self._rules = load_form_rules(self._rules_path)
+        logger.info("Configurations loaded successfully.")
+
+    def parse_form(self) -> ParsedForm:
+        """Fetch and parse Google Form from URL."""
+        if self._parsed_form:
+            return self._parsed_form
+
+        logger.info(f"Fetching form from {self._url}")
+        fetcher = GFormNetworkFetcher()
+        html = fetcher.fetch(self._url)
+        raw_js = extract_fb_public_load_data(html)
+        raw_data = sanitize_fb_data(raw_js)
+
+        try:
+            page_breaks = sum(1 for item in raw_data[1][1] if isinstance(item, list) and len(item) > 3 and item[3] == 8)
+        except Exception as e:
+            logger.warning(f"Gagal menghitung halaman, default ke 0: {e}")
+            page_breaks = 0
+        
+        self._page_count = page_breaks
+
+        self._parsed_form = map_raw_to_parsed_form(raw_data)
+        logger.info(f"Parsed form: {self._parsed_form.title} with {len(self._parsed_form.fields)} fields")
+        return self._parsed_form
+
+    def generate_payload(self) -> dict[str, Any]:
+        """Generate submission payload using configured strategy."""
+        if self._parsed_form is None:
+            raise RuntimeError("Form not parsed. Call parse_form() first.")
+        if self._rules is None:
+            raise RuntimeError("Rules not loaded. Call load_configs() first.")
+
+        logger.info("Generating payload via strategy...")
+        self._payload = self._strategy.generate_payload(self._parsed_form, self._rules)
+        logger.info(f"Payload generated with {len(self._payload)} entries")
+        return self._payload
+
+    def submit(self) -> bool:
+        """Submit payload to Google Form."""
+        # 1. Gunakan 'is None' agar linter tahu variabel ini 100% aman
+        if self._payload is None:
+            raise RuntimeError("Payload empty. Call generate_payload() first.")
+        if self._config is None:
+            raise RuntimeError("Config not loaded.")
+
+        logger.info("Submitting form...")
+        
+        # 2. Hapus parameter timeout & max_retries dari sini
+        submitter = FormSubmitter()
+
+        response = submitter.submit_linear_bypass(
+            self._url,
+            self._payload,
+            page_count=self._count_pages(),
+        )
+
+        is_success = submitter.is_submission_successful(response.text)
+        if is_success:
+            logger.info("Submission successful!")
+        else:
+            logger.error("Submission failed: success criteria not met.")
+        return is_success
+
+    def _count_pages(self) -> int:
+        """Count pages from raw HTML (placeholder, actual count from parsed data)."""
+        return getattr(self, '_page_count', 0)
+
+    def run(self) -> bool:
+        """Execute full pipeline: config -> parse -> payload -> submit.
+
+        Returns:
+            True if submission confirmed successful.
+        """
+        try:
+            self.load_configs()
+            self.parse_form()
+            self.generate_payload()
+            return self.submit()
+        except (GFormFetchError, GFormParseError, GFormMappingError, GFormSubmitError) as exc:
+            logger.error(f"Pipeline failed: {exc}")
+            raise
+        except Exception as exc:
+            logger.exception(f"Unexpected error in pipeline: {exc}")
+            raise
+
+    def override_seed(self, seed: int) -> None:
+        """Override global seed at runtime.
+
+        Args:
+            seed: New deterministic seed value.
+        """
+        if self._rules is not None:
+            self._rules.global_seed = seed
+            logger.info(f"Global seed overridden to {seed}")
+
+    def override_rule(self, field_title: str, forced_value: str) -> None:
+        """Force a specific value for a field by title match at runtime.
+
+        Args:
+            field_title: Substring to match against field titles.
+            forced_value: Value to inject for matched fields.
+        """
+        if self._rules is None:
+            raise RuntimeError("Rules not loaded. Call load_configs() first.")
+
+        if field_title not in self._rules.distributions:
+            self._rules.distributions[field_title] = [1.0]
+            logger.info(f"Forced rule override for '{field_title}' -> {forced_value}")
+</file>
+
+</files>

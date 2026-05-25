@@ -1,0 +1,136 @@
+# config/word_bank.yaml
+word_bank:
+  gender:
+    - "Laki-laki"
+    - "Perempuan"
+
+  age_by_education:
+    SMA: [18, 19, 20, 21]
+    D3: [20, 21, 22, 23]
+    S1: [21, 22, 23, 24, 25]
+    S2: [24, 25, 26, 27, 28]
+    S3: [27, 28, 29, 30, 31]
+
+  education_by_gender:
+    Laki-laki:
+      weights: [0.10, 0.15, 0.50, 0.20, 0.05]
+      values: [SMA, D3, S1, S2, S3]
+    Perempuan:
+      weights: [0.10, 0.15, 0.50, 0.20, 0.05]
+      values: [SMA, D3, S1, S2, S3]
+
+  first_names:
+    Laki-laki:
+      - Adi
+      - Budi
+      - Cahyo
+      - Dedi
+      - Eko
+      - Fajar
+      - Galih
+      - Hendra
+      - Indra
+      - Joko
+    Perempuan:
+      - Ani
+      - Budi
+      - Citra
+      - Dewi
+      - Eka
+      - Fitri
+      - Gita
+      - Hani
+      - Indah
+      - Joko
+
+  last_names:
+    - Susanto
+    - Wijaya
+    - Kusuma
+    - Pratama
+    - Sari
+    - Hidayat
+    - Putri
+    - Ramadhan
+    - Setyawan
+    - Utami
+
+  phone_prefix:
+    Jakarta: ["0812", "0813", "0821", "0856"]
+    Depok: ["0812", "0856", "0896"]
+    Bogor: ["0813", "0821", "0857"]
+    Bekasi: ["0812", "0856", "0895"]
+    Tangerang: ["0813", "0822", "0857"]
+
+  domicile:
+    weights: [0.25, 0.25, 0.20, 0.15, 0.15]
+    values: [Depok, Bogor, Bekasi, Tangerang, Jakarta]
+
+  work_location_by_domicile:
+    Depok:
+      weights: [0.60, 0.30, 0.10]
+      values: [Jakarta Selatan, Jakarta Pusat, Jakarta Barat]
+    Bogor:
+      weights: [0.50, 0.30, 0.20]
+      values: [Jakarta Selatan, Jakarta Pusat, Jakarta Barat]
+    Bekasi:
+      weights: [0.40, 0.40, 0.20]
+      values: [Jakarta Pusat, Jakarta Selatan, Jakarta Barat]
+    Tangerang:
+      weights: [0.50, 0.30, 0.20]
+      values: [Jakarta Barat, Jakarta Selatan, Jakarta Pusat]
+    Jakarta:
+      weights: [0.40, 0.35, 0.25]
+      values: [Jakarta Selatan, Jakarta Pusat, Jakarta Barat]
+
+  station_by_domicile:
+    Depok:
+      origin: [Depok, Depok Baru, Citayam, Pondok Cina]
+      destination: [Manggarai, Sudirman, Tanah Abang]
+    Bogor:
+      origin: [Bogor, Bogor Paledang, Cibinong]
+      destination: [Manggarai, Sudirman, Tanah Abang]
+    Bekasi:
+      origin: [Bekasi, Kranji, Pondok Kopi]
+      destination: [Manggarai, Sudirman, Tanah Abang]
+    Tangerang:
+      origin: [Tangerang, Batu Ceper, Tanah Tinggi]
+      destination: [Duri, Tanah Abang, Kampung Bandan]
+    Jakarta:
+      origin: [Manggarai, Sudirman, Tanah Abang]
+      destination: [Manggarai, Sudirman, Tanah Abang]
+
+  krl_line_by_origin:
+    Depok: [Bogor Line]
+    Depok Baru: [Bogor Line]
+    Citayam: [Bogor Line]
+    Pondok Cina: [Bogor Line]
+    Bogor: [Bogor Line]
+    Bogor Paledang: [Bogor Line]
+    Cibinong: [Bogor Line]
+    Bekasi: [Cikarang Line]
+    Kranji: [Cikarang Line]
+    Pondok Kopi: [Cikarang Line]
+    Tangerang: [Tangerang Line]
+    Batu Ceper: [Tangerang Line]
+    Tanah Tinggi: [Tangerang Line]
+    Manggarai: [Bogor Line, Cikarang Line]
+    Sudirman: [Bogor Line, Cikarang Line]
+    Tanah Abang: [Tangerang Line]
+    Duri: [Tangerang Line]
+    Kampung Bandan: [Tangerang Line]
+
+  commute_duration:
+    weights: [0.20, 0.50, 0.30]
+    values: [60, 90, 120]
+
+  work_mode:
+    weights: [0.80, 0.20]
+    values: [Work From Office (WFO), Hybrid]
+
+  job_sector:
+    weights: [0.25, 0.20, 0.20, 0.20, 0.15]
+    values: [Administrasi, IT / Teknologi, Keuangan, Pemasaran / Marketing, HRD]
+
+  informed_consent:
+    - "Ya, saya bersedia berpartisipasi"
